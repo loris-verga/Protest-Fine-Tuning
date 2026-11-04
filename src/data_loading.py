@@ -14,6 +14,9 @@ DATA_DIR = Path(
         Path(__file__).resolve().parent.parent / "data_and_articles",
     )
 )
+# Data files as given, and intermediate results we produce.
+ORIGINAL_DIR = DATA_DIR / "original"
+PREPROCESSED_DIR = DATA_DIR / "preprocessed"
 
 def _read_csv(
     path: str | Path,
@@ -39,7 +42,7 @@ def load_ccc(path: str | Path | None = None) -> pd.DataFrame:
     "claims", "size_text", "size_cat", "article_text",
     ]
 
-    return _read_csv(path or DATA_DIR / "CCC.csv", CCC_COLUMNS, ("size_cat",))
+    return _read_csv(path or ORIGINAL_DIR / "CCC.csv", CCC_COLUMNS, ("size_cat",))
 
 
 
@@ -57,7 +60,7 @@ def load_doca(path: str | Path | None = None) -> pd.DataFrame:
     "partices_libelle", "police1", "texte",
     ]
 
-    return _read_csv(path or DATA_DIR / "DOCA.csv", DOCA_COLUMNS, ("police1",))
+    return _read_csv(path or ORIGINAL_DIR / "provided_DOCA.csv", DOCA_COLUMNS, ("police1",))
 
 
 def load_glocon(path: str | Path | None = None) -> pd.DataFrame:
@@ -65,5 +68,5 @@ def load_glocon(path: str | Path | None = None) -> pd.DataFrame:
     
     GLOCON_COLUMNS = ["etime", "place", "organizer", "participant", "text"]
 
-    return _read_csv(path or DATA_DIR / "GLOCON.csv", GLOCON_COLUMNS)
+    return _read_csv(path or ORIGINAL_DIR / "GLOCON.csv", GLOCON_COLUMNS)
 
