@@ -2,7 +2,7 @@
 Normalize DOCA ``where`` labels into venue / city / state with Claude.
 
 Only the coded label is sent (no article), so the mapping stays faithful to the coders.
-Run from the repo root:  uv run python -m src.doca.normalize_where
+Run from the repo root:  uv run python -m src.doca.preprocessing.normalize_where
 Needs ANTHROPIC_API_KEY. Results are appended to OUT_PATH, so a rerun only does the missing labels.
 """
 
