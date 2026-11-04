@@ -8,8 +8,23 @@ from pathlib import Path
 
 import pandas as pd
 
-from src.data_loading import PREPROCESSED_DIR, load_doca
+from src.data_loading import PREPROCESSED_DIR
 from src.doca.preprocessing.match_original import PARTICES_LABELS, load_original_doca, match_original
+
+########################################
+# Original event
+########################################
+
+def add_eventid(df: pd.DataFrame) -> pd.DataFrame:
+    """Add eventid, the id of each row's event in the original DOCA, as first column. Use first, on ``load_doca()`` as given.
+
+    provided_DOCA.csv dropped some columns of the original (particex, publication date): eventid gives them back.
+    """
+
+    df = df.copy()
+    df.insert(0, "eventid", match_original(df))
+    return df
+
 
 ########################################
 # Hand fixes
@@ -63,8 +78,8 @@ def patch_doca(df: pd.DataFrame) -> pd.DataFrame:
 def single_event_articles(df: pd.DataFrame, text_col: str = "texte") -> pd.DataFrame:
     """Keep articles coded as exactly one event (one row per article text)."""
 
-    # Identical rows are the same event coded twice.
-    df = df.drop_duplicates()
+    # Rows identical but for eventid are one event coded twice, or two events the file cannot tell apart (index 123/124).
+    df = df.drop_duplicates(df.columns.drop("eventid", errors="ignore"))
     # keep=False flags every row whose text appears more than once.
     return df[~df.duplicated(text_col, keep=False)]
 
@@ -99,6 +114,21 @@ def split_date(df: pd.DataFrame, col: str = "date_evenement") -> pd.DataFrame:
         raise ValueError(f"{col}: month or day out of range")
 
     return pd.concat([out, df.drop(columns=col)], axis=1)
+
+
+def add_publication_date(df: pd.DataFrame) -> pd.DataFrame:
+    """Add publication_date ("YYYY-MM-DD"), the day the NYT published the article, from the original DOCA, before texte.
+
+    An input of the model, not a target: the text gives relative dates ("yesterday", "Friday") and rarely the year.
+    """
+
+    original = load_original_doca()
+    parts = original[["rptyy", "rptmm", "rptdd"]].apply(pd.to_numeric).set_axis(["year", "month", "day"], axis=1)
+    dates = pd.to_datetime(parts, errors="coerce").dt.strftime("%Y-%m-%d").set_axis(original["eventid"])
+
+    df = df.copy()
+    df.insert(df.columns.get_loc("texte"), "publication_date", df["eventid"].map(dates).astype("str"))
+    return df
 
 
 ########################################
@@ -211,9 +241,7 @@ def fill_partices(df: pd.DataFrame) -> pd.DataFrame:
 
     # The coder writes the exact number (particex) or, only when the article is vague, a category (partices).
     # provided_DOCA.csv kept partices only, so most of its missing values are rows with an exact number.
-    # Matched on load_doca() as given: df may already have lost the date or changed the smonames.
-    eventids = match_original(load_doca()).reindex(df.index)
-    exact = pd.to_numeric(eventids.map(load_original_doca().set_index("eventid")["particex"]))
+    exact = pd.to_numeric(df["eventid"].map(load_original_doca().set_index("eventid")["particex"]))
     # Same ranges as the partices codes; 0 participants stays missing.
     category = pd.cut(exact, bins=[1, 10, 50, 100, 1000, 10000, float("inf")], right=False,
                       labels=list(PARTICES_LABELS.values()))

@@ -63,7 +63,25 @@ def _title_found(title, text) -> float:
 
 
 def match_original(df: pd.DataFrame, original: pd.DataFrame | None = None) -> pd.Series:
-    """Rows of ``load_doca()`` as given -> eventid of their original event; NA without candidate or on a tie."""
+    """Rows of ``load_doca()`` as given -> eventid of their original event; NA without candidate."""
+
+    best = _best_candidates(df, original)
+    eventids = best.drop_duplicates("row", keep=False).set_index("row")["eventid"]
+
+    # A tie: rows of one article that the fields cannot tell apart, against the same events (6 times, 2 rows and 2 events).
+    # The rows of an article follow the order of their eventids (all 74 articles with several rows matched),
+    # so the i-th row gets the i-th event.
+    tied = {}
+    for row, ids in best[best.duplicated("row", keep=False)].groupby("row")["eventid"]:
+        tied.setdefault(tuple(sorted(ids, key=int)), []).append(row)
+    for ids, rows in tied.items():
+        if len(rows) == len(ids):
+            eventids = pd.concat([eventids, pd.Series(ids, index=sorted(rows))])
+    return eventids.reindex(df.index)
+
+
+def _best_candidates(df: pd.DataFrame, original: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Rows of ``load_doca()`` as given -> their best original events (columns row, eventid), several on a tie."""
 
     original = load_original_doca() if original is None else original
 
@@ -93,17 +111,15 @@ def match_original(df: pd.DataFrame, original: pd.DataFrame | None = None) -> pd
         + [_title_found(title, text) for title, text in zip(pairs["title"], pairs["texte"])]
     )
 
-    best = pairs[pairs["score"] == pairs.groupby("row")["score"].transform("max")]
-    # Two best candidates: events of one article that these fields cannot tell apart.
-    best = best.drop_duplicates("row", keep=False)
-    return best.set_index("row")["eventid"].reindex(df.index)
+    return pairs.loc[pairs["score"] == pairs.groupby("row")["score"].transform("max"), ["row", "eventid"]]
 
 
 def main() -> None:
     df = load_doca()
     eventids = match_original(df)
     print(f"{eventids.notna().sum()} / {len(df)} rows matched to one original event")
-    print("not matched (no candidate or tie):", eventids[eventids.isna()].index.tolist())
+    print("not matched (no candidate):", eventids[eventids.isna()].index.tolist())
+    print("same event for two rows:", eventids[eventids.duplicated(keep=False)].index.tolist())
 
 
 if __name__ == "__main__":
