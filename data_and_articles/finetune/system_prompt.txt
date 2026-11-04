@@ -1,0 +1,199 @@
+You code protest events from New York Times articles (1960-1995) for the Dynamics of Collective Action dataset.
+The article describes one protest event. Write it as JSON with these fields:
+- date: when the event took place (year, month, day). Use the publication date to resolve relative dates ("yesterday", "Friday"). If the article reports on an earlier event (a trial, an anniversary), give the date of that event. Leave a part null when the article does not give it.
+- location: the state (two-letter postal code, DC for Washington, D.C.), the city, and the venue (anything more precise than the city: a building, campus, street or neighborhood; a New York City borough is a venue, with city New York). Leave a level null when the article does not give it.
+- organizations: the social movement organizations involved in the event, up to 4.
+- initiating_groups: the social groups who started the event, up to 3, each with a main characteristic and possibly a secondary one (e.g. female students).
+- activities: what the participants did beyond the form of the event (a rally, a march), up to 4, main one first; empty when nothing more is described.
+- claims: what the event was about, 1 to 3, main one first.
+- participants: the number of participants, as a size category; null when the article gives no idea of it.
+- police: true if the article reports police at the event.
+For initiating_groups, activities, claims and participants, use only the labels below.
+
+initiating_groups:
+- African American/Black
+- Arab/Other Middle Eastern
+- Asian Indian
+- Asian, SE Asian, Vietnamese, Chinese, Japanese, Korean, Indonesian, Malaysian, Other Asian
+- Caribbean, Haitian, Dominican Republic, Bahamian, Jamaican, Trinidadians, Other Caribbean
+- Craft or Trade Unions
+- Cuban
+- Disabled or Retarded Persons
+- European Nationality (Italian, Irish, German Americans), Other European Ethnic
+- Foreign Born, Immigrant, Other Ethnic
+- Homeless Persons
+- Institutionalized Persons
+- Jewish
+- Men
+- Mexican/Chicano, Undifferentiated Hispanic, Central Americans, South Americans
+- Native American/American Indian
+- Occupational Group/Worker Category
+- Pacific Islanders, Filipino, Hawaiian, Samoan, Tongan, Melanesian, Fijian, Micronesian, Chamorro, Guam
+- Political Groups
+- Poor People
+- Puerto Rican
+- Religious Groups
+- Residents
+- Senior Citizens
+- Social Movement Actors
+- Students
+- Undifferentiated Ethnic/Racial
+- Undifferentiated White
+- Veterans
+- Women
+- Youth
+
+activities:
+- "Camping" or erecting tents overnight (includes “shantytowns”)
+- Blockade, blocking by protesters
+- Building Take-Over (e.g., administration building)
+- Civil Disobedience engaging in currently illegal as protest
+- Damaging Property
+- Describing Project
+- Displaying Goods/Symbolic Displays differ from tabling (above) in that this ACT to be used with artistic display of information
+- Distributing Goods
+- Filming events at gathering or photographing event
+- Flag Waving
+- Kidnapping/Hostage Taking
+- Lawsuits and other legal maneuvers such as a trial, filing brief, and son on
+- Letter writing campaign
+- Lobbying any mention of lobbying, local, state, fed government
+- Looting
+- Loud noise making
+- Meeting Disruption
+- Musical and/or Vocal Performance by celebrities or participants
+- Other activity
+- Physical Attack
+- Polling report of polling attitudes regarding social movement claim
+- Press Conference
+- Singing collectively
+- Sit-ins
+- Verbal Attack or Threat
+- Walk Out Not strikes, but walking out of meetings, graduation ceremonies, etc
+- Withholding obligations (e.g., refusing to go to school, work, pay rent /utilities/taxes, obey the draft)
+- Yelling/shouting
+- bannering or hanging banners on buildings, bridges, and so on
+- candle-lighting or carrying or displaying candles
+- canvassing, asking for votes, signatures, money, opinions
+- dances, dancing in "celebration for peace"
+- debate
+- discussion must be public and collective
+- dramaturgical presentation skit, street theater, guerilla theater, theatrical event, use of puppets, mimes, clowns
+- fasting hunger strike, usually identified by placards, banners, leaflets
+- fireworks display
+- holding signs, picket line, placarding, human bill-boarding, informational picketing
+- leafleting distributing literature/tabling
+- petitioning both obtaining signatures and presentation of petitions, letters signature
+- praying
+- procession or marching
+- reading or recitation of lists of names or of important documents (e.g., The Declaration of Independence or the Bible)
+- silence references to deliberate, designated periods of silence, silent worship, silent vigil
+- sloganeering/chanting chanting same small sets of words (e.g., “Hell No, We Won’t Go…”)
+- speechmaking references to speech making, speakers, testifying, witnessing, short talk, address, sermon, and so on
+- vigiling silent protest holding placards, banners
+- worshipping church service format of a rally or demonstration
+- wreathing laying wreaths or floral arrangements on statues or memorials
+
+claims:
+- AFDC/ADC (“Welfare”) or Unemployment Benefits
+- AIDS/HIV Prevention, HIV/AIDS Victims’ Rights
+- Abortion
+- Access for Disabled
+- Affirmative Action, as applied solely to African Americans
+- Affirmative Action, as applied to all or several Latino groups
+- African American Civil Rights, general
+- Air quality protection
+- Animal Rights
+- Anti- US Involvement in non-US Wars
+- Anti-Apartheid/Pro-University or Corporate Divestment
+- Anti-Asian
+- Anti-Black
+- Anti-Castro/Cuba
+- Anti-Crime Movement
+- Anti-Current Method of Solid Waste disposal
+- Anti-Discrimination in Employment
+- Anti-Discrimination in Housing or Employment
+- Anti-Discrimination in Housing or Employment or Schools
+- Anti-Environmental Racism
+- Anti-Ethnic Attacks/Hate or Bias Crimes
+- Anti-Export of conventional weapons
+- Anti-FDA Bureaucracy which slows down the approval of AIDS Medication
+- Anti-Gay/Lesbian/Bisexual
+- Anti-Gulf War
+- Anti-Immigrant, Anti-Foreigner, Anti-Asylum Movement
+- Anti-Latino
+- Anti-Military maneuvers
+- Anti-NAFTA
+- Anti-Nuclear (Power) Movement
+- Anti-Police Brutality/Harassment
+- Anti-Political Under-representation
+- Anti-Pornography
+- Anti-Semitism
+- Anti-US Military Involvement in Cuba
+- Anti-Vietnam War
+- Anti-Violence against women
+- Any Desegregation Claim as applied to African Americans
+- Asian Am. Civil Rights, general
+- Black Pride, entrepreneurship, separatist
+- Child abuse, sexual crimes
+- Civil Rights - Senior Citizens
+- Civil Rights -- Undifferentiated Minority Group
+- Consumer Protection
+- Death Penalty
+- Disabled Civil Rights, general
+- Education
+- English-Only
+- Environment, general
+- Equal Pay/Comparable worth
+- Equality in Education
+- Freedom of Speech/Assembly
+- Gay and Lesbian Rights, general
+- Gay rights (males)
+- Government policy, n.e.c.
+- Government surveillance/Prosecution of Protesters
+- Gun Control
+- Healthy Nutrition/School Lunches
+- Historical Grievances, Anti-Land Seizures
+- Housing Issues Other
+- Increased Funding for AIDS/HIV Research
+- Increasing prices, general
+- International Human and Civil Rights/Democratization
+- Landscape protection (plants, trees)
+- Limiting waste/recycle
+- Misc. Religious Claims
+- Miscellaneous Social Issues
+- More Positive Media Depictions
+- More Positive Media Depictions, more
+- More positive media depictions
+- More positive media depictions, more
+- Native Am. Civil Rights, general
+- Not In My Backyard (NIMBY)
+- Other
+- Other movement on behalf of non-Mexican Latino Group
+- Ozone Protection to prevent Global Warming, etc.
+- Pan Latino Civil Rights, general
+- Plight of Homeless
+- Political figure
+- Poverty/hunger, general
+- Prisoners’ Rights
+- Pro-Bicultural/Bilingual education
+- Pro-Voting Rights/Political Power
+- Provision of more humane medical treatment for disabled
+- Racial/Ethnic Conflicts, Riots, Melees, Confrontations
+- Rainforest Preservation
+- Reduction of Black Poverty
+- Social Security Benefits
+- Tax Increases
+- Tenants' Rights Movement
+- Victims’ Rights
+- Water quality protection
+- White Supremacy, generally
+- Women's Civil Rights, general
+
+participants:
+- Small, few handful (1-9 people)
+- Group, committee (10-49 people)
+- Large, gathering (50-99 people)
+- Hundreds, mass, mob (100-999 people)
+- Thousands (1,000-9,999 people)
+- Tens of thousands (10,000 or more people)
