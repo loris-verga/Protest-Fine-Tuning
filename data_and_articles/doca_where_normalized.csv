@@ -1,0 +1,537 @@
+where,venue,city,state
+MANHATTAN,Manhattan,New York,NY
+NY city,,New York,NY
+New york city,,New York,NY
+"CONCORD, NH",,Concord,NH
+TEMPLE UNIVERSITY IN PHILADELPHIA,Temple University,Philadelphia,PA
+ALABAMA,,,AL
+LONG ISLAND,,,NY
+CA,,,CA
+WICHITA KS,,Wichita,KS
+NYC- ANNA M. KROSS CENTER ON RIKERS ISLAND,"Anna M. Kross Center, Rikers Island",New York,NY
+NEW YORK CITY,,New York,NY
+"San Francisco, CA",,San Francisco,CA
+NEW YORK,,New York,NY
+TURTLE BAY,Turtle Bay,New York,NY
+"ELIZABETH, NJ",,Elizabeth,NJ
+"TRENTON, NJ",,Trenton,NJ
+"WICHITA, KANSAS",,Wichita,KS
+WASHINGTON D.C,,Washington,DC
+COLORADO,,,CO
+TRENTON / NJ SUPREME COURT,New Jersey Supreme Court,Trenton,NJ
+MIAMI,,Miami,FL
+"CHICAGO, IL",,Chicago,IL
+"WASHINGTON, DC",,Washington,DC
+SUPREME COURT OF US,Supreme Court of the United States,Washington,DC
+"QUEENS, NYC, NY",Queens,New York,NY
+"HUNTSVILLE, TX",,Huntsville,TX
+"ATLANTA, GA",,Atlanta,GA
+"COLUMBUS, OHIO",,Columbus,OH
+"LIMESTONE COUNTY COURTHOUSE, ATHENS, ALA",Limestone County Courthouse,Athens,AL
+"JANESVILLE, WI",,Janesville,WI
+"DENVER, CO",,Denver,CO
+"LONG ISLAND, NEW YORK",,,NY
+"PA, NY",,,
+"MILWAUKEE, WI",,Milwaukee,WI
+YONKERS,,Yonkers,NY
+"TENNESSEE, VANDERBILT UNIVERSITY, NASHVILLE AND FRANKLIN",,,TN
+DC,,Washington,DC
+"NEW YORK CITY, NY",,New York,NY
+NEW JERSEY,,,NJ
+"STATE SUPREME COURT IN BRONX, NEW YORK","State Supreme Court, Bronx",New York,NY
+"BAYONNE, NJ",,Bayonne,NJ
+"PERTH AMBOY, NJ",,Perth Amboy,NJ
+"BORDENTOWN, NJ",,Bordentown,NJ
+"CROWN HEIGHTS, NY",Crown Heights,New York,NY
+"BROOKLYN, NY",Brooklyn,New York,NY
+"OUTSIDE FEDERAL DISTRICT COURT IN BROOKLYN, NYC, NY","Federal District Court, Brooklyn",New York,NY
+NY,,,NY
+CHICAGO,,Chicago,IL
+"Florence, South Carolina",,Florence,SC
+oregon,,,OR
+"LOS ANGELES, CA",,Los Angeles,CA
+TOMPKINS SQUARE PARK,Tompkins Square Park,New York,NY
+HARVARD,Harvard University,Cambridge,MA
+MAINE,,,ME
+LA,,Los Angeles,CA
+"CROWN HEIGHTS, BROOKLYN, NYC, NY","Crown Heights, Brooklyn",New York,NY
+"JARRATT, VIRGINIA",,Jarratt,VA
+"ST. PAUL, MN",,Saint Paul,MN
+"CHICAGO, ILLINOIS",,Chicago,IL
+florida,,,FL
+WEST HOLLYWOOD,,West Hollywood,CA
+SAN FRANCISCO,,San Francisco,CA
+CALIFORNIA,,,CA
+DOWNTOWN LA,Downtown,Los Angeles,CA
+"NEW YORK, NEW YORK",,New York,NY
+"GREENWICH VILLAGE, NY",Greenwich Village,New York,NY
+NEW ORLEANS,,New Orleans,LA
+"PORT TOBACCO, MD",,Port Tobacco,MD
+MASSACHUSETTS,,,MA
+"AMHERST, MA",,Amherst,MA
+RIKERS ISLAND,Rikers Island,New York,NY
+"WASHINGTON, D.C.",,Washington,DC
+chicago,,Chicago,IL
+CT NJ,,,
+"Augusta, Maine",,Augusta,ME
+US DEPARTMENT OF EDUCATION,United States Department of Education,Washington,DC
+"MIAMI, FL",,Miami,FL
+FROM LITTLE HAVANA TO ORANGE BOWL,,Miami,FL
+eureka,,Eureka,CA
+"WELLSTON, MICHIGAN",,Wellston,MI
+"FULTON, NY",,Fulton,NY
+"MILLS COLLEGE - OAKLAND, CA",Mills College,Oakland,CA
+OHIO,,,OH
+"BENSONHURST, BROOKLYN","Bensonhurst, Brooklyn",New York,NY
+ST. PAUL MINNESOTA,,Saint Paul,MN
+"Clarksdale, MS",,Clarksdale,MS
+"MISSOURI JAIL (POTOSI, MO)",Missouri jail,Potosi,MO
+MISSOURI,,,MO
+"WICHITA, KS",,Wichita,KS
+"GROESBECK, TEXAS",,Groesbeck,TX
+VASSAR COLLEGE,Vassar College,Poughkeepsie,NY
+OUTSIDE THE DAILY NEWS,Daily News building,New York,NY
+"BELMAR, NJ",,Belmar,NJ
+"COLUMBIA, SOUTH CAROLINA",,Columbia,SC
+"NY, NY - JOHN JAY COLLEGE",John Jay College,New York,NY
+VINELAND BUSINESS DISTRICT,Business District,Vineland,NJ
+S. CAROLINA,,,SC
+IOWA STATE UNIVERSITY,Iowa State University,Ames,IA
+"EUTAW, ATLANTA",,,
+MIAMI- OVERTHROWN TO LIBERTY CITY,Liberty City,Miami,FL
+NCY,,New York,NY
+5TH AVENUE FROM 59TH TO 42ND STREETS,Fifth Avenue from 59th to 42nd Streets,New York,NY
+"ALBANY, NY",,Albany,NY
+U PENN,University of Pennsylvania,Philadelphia,PA
+UNIVERSITY OF PA,University of Pennsylvania,Philadelphia,PA
+VIDOR,,Vidor,TX
+"SAN ANTONIO, TX",,San Antonio,TX
+"IN WASHINGTON, D.C.",,Washington,DC
+"NORWALK, CONNECTICUT",,Norwalk,CT
+"MARTIN'S FERRY, OHIO",,Martins Ferry,OH
+FL,,,FL
+78 CATHERINE ST. IN LOWER MANHATTAN,"78 Catherine Street, Lower Manhattan",New York,NY
+DOWNTOWN SQUARE,Downtown Square,,
+"PNONCA CITY, OK",,Ponca City,OK
+OKLAHOMA CITY,,Oklahoma City,OK
+AIR FORCE BASE,Air Force Base,,
+"SAN FRANCISCO, CALIFORNIA",,San Francisco,CA
+"EVERETT, MA",,Everett,MA
+"JEREMIAH T. MAHONEY HALL AT CITY COLLEGE, HARLEM","Jeremiah T. Mahoney Hall, City College, Harlem",New York,NY
+"OSYTER BAY, LONG ISLAND, NY",,Oyster Bay,NY
+"OYSTER BAY, LONG ISLAND, NY",,Oyster Bay,NY
+"KEY WEST, FLORIDA",,Key West,FL
+"WASHIGTON, DC",,Washington,DC
+UPPER WEST SIDE OF MANHATTAN,"Upper West Side, Manhattan",New York,NY
+"PUBLIC SCHOOL 156, EAST NY, BROOKLYN","Public School 156, East New York, Brooklyn",New York,NY
+"RIKERS ISLAND, NY",Rikers Island,New York,NY
+"NEW YORK CITY, NEW YORK",,New York,NY
+"MID-MANHATTAN, NEW YORK",Midtown Manhattan,New York,NY
+"STATEN ISLAND, NEW YORK",Staten Island,New York,NY
+ST. PATRICKS CATHEDRAL,St. Patrick's Cathedral,New York,NY
+"COLRAIN, MASS",,Colrain,MA
+CT,,,CT
+SWARTHMORE COLLEGE,Swarthmore College,Swarthmore,PA
+BRIDGEPROT CT,,Bridgeport,CT
+PITTSBURGH,,Pittsburgh,PA
+"DALLAS, TX. SCHOOL DISTRICT HEADQUARTERS",School District Headquarters,Dallas,TX
+"PLANNED PARENTHOOD, HELENA, MONTANA",Planned Parenthood,Helena,MT
+"PLANNED PARENTHOOD HELENA, MONT",Planned Parenthood,Helena,MT
+"KNICKERBOCKER AVE, BROOKLYN, NYC, NY","Knickerbocker Avenue, Brooklyn",New York,NY
+"STATEN ISLAND, NY",Staten Island,New York,NY
+Washington,,Washington,DC
+"CENTRAL PARK, NEW YORK CITY, NEW YORK",Central Park,New York,NY
+"PITTSBURGH, PENNSYLVANIA",,Pittsburgh,PA
+"CESSNA STADIUM, WICHITA STATE UNIVERSITY","Cessna Stadium, Wichita State University",Wichita,KS
+WICHITA FAMILY PLANNING,Wichita Family Planning,Wichita,KS
+"SCHOOL BOARD MEETING IN VISTA, CALIFORNIA",School board meeting,Vista,CA
+WASHIGNTON STATE,,,WA
+WASHINGTON,,Washington,DC
+"NEW YORK, CONVENT AVENUE BAPTIST CHURCH",Convent Avenue Baptist Church,New York,NY
+ORANGE COUNTY CONVENTION AND CIVIC CENTER,Orange County Convention and Civic Center,Orlando,FL
+Southern California,,,CA
+OUTSIDE ST. ANNS CHURCH IN THE BRONX AND CATHEDRAL OF ST JOHN THE DIVINE IN MANH,,New York,NY
+YEW YORK,,New York,NY
+"TEANECK, NJ",,Teaneck,NJ
+"BROOKLYN, NEW YORK",Brooklyn,New York,NY
+RIKERS ISLAND PRISON,Rikers Island Prison,New York,NY
+"VALHALLA, NY",,Valhalla,NY
+EDEN DETENTION CENTER,Eden Detention Center,Eden,TX
+FORT WORTH,,Fort Worth,TX
+KENNEDY INTERNATIONAL AIRPORT,Kennedy International Airport,New York,NY
+"STREETS OF FLATBUSH, BROOKLYN","Flatbush, Brooklyn",New York,NY
+"MARIETTA, GA",,Marietta,GA
+WILLIAMSBURG BROOKLYN,"Williamsburg, Brooklyn",New York,NY
+"PISCATAWAY, NEW JERSEY",,Piscataway,NJ
+NEW HAVEN,,New Haven,CT
+PHILADELPHIA,,Philadelphia,PA
+COMMUNITY BOARD MEETING,Community Board Meeting,,
+OUTSIDE THE UNITED NATIONS,United Nations Headquarters,New York,NY
+"DETROIT, MI",,Detroit,MI
+in the water of Miami Beaches,Miami Beaches (in the water),Miami Beach,FL
+"MANHATTAN, NY",Manhattan,New York,NY
+"GRANTS PASS, OREGON SUGARLOAF FOREST",Sugarloaf Forest,Grants Pass,OR
+SMITH COLLEGE,Smith College,Northampton,MA
+"DEMING, NEW MEXICO",,Deming,NM
+"ALTURAS, CA",,Alturas,CA
+"DALLAS, TEXAS",,Dallas,TX
+"Reading, PA",,Reading,PA
+"Washington, DC",,Washington,DC
+"EAST ORANGE, NJ",,East Orange,NJ
+L.A. SUBURB,,,CA
+phoenix,,Phoenix,AZ
+"NEW YORK, NY",,New York,NY
+CHEYENNE WYOMING,,Cheyenne,WY
+DA'S OFFICE,District Attorney's Office,,
+NYC CITY HALL,City Hall,New York,NY
+"UNIVERSITY OF CALIFORNIA, SANTA CRUZ, CA","University of California, Santa Cruz",Santa Cruz,CA
+sf,,San Francisco,CA
+LOS ANGELES,,Los Angeles,CA
+WASHINGTON DC,,Washington,DC
+NYC,,New York,NY
+"CRANSTON, R.I",,Cranston,RI
+COLORADO SPRINGS,,Colorado Springs,CO
+MI,,,MI
+"NEW BRUNSWICK, NJ",,New Brunswick,NJ
+TRENTON STATE COLLEGE,Trenton State College,Ewing,NJ
+"NEW BEDFORD, MASSACHUSETTS",,New Bedford,MA
+"HAUPPAUGE, LONG ISLAND",,Hauppauge,NY
+"KANSAS CITY, MISSOURI",,Kansas City,MO
+"HUNTINGTON BEACH, CALIFORNIA",,Huntington Beach,CA
+WESLEYAN,Wesleyan University,Middletown,CT
+New York,,New York,NY
+PA,,,PA
+NORMAN THOMAS HIGH SCHOOL,Norman Thomas High School,New York,NY
+"CHESTER, PA",,Chester,PA
+"HARTFORD, CT",,Hartford,CT
+Salt Lake City,,Salt Lake City,UT
+"TAMPA, FL",,Tampa,FL
+"NEW HAVEN, CONNECTICUT",,New Haven,CT
+"WACO, TEXAS",,Waco,TX
+ST. AUGUSTINES ROMAN CATHOLIC CHURCH,St. Augustine's Roman Catholic Church,,
+ALONG PROSPECT AVENUE,Prospect Avenue,,
+"CATTARAUGUS INDIAN RESERVATION, NY",Cattaraugus Indian Reservation,,NY
+"BEVERLY HILLS, CA",,Beverly Hills,CA
+UC IRVINE,"University of California, Irvine",Irvine,CA
+"atlantic city, Nj",,Atlantic City,NJ
+FROM INWOOD TO ATLANTIC BEACH,,,NY
+"EAST 9TH ST, NYC",East 9th Street,New York,NY
+"CITY HALL, NYC",City Hall,New York,NY
+PRESS RELEASE,,,
+"VOORHEES TOWNSHIP, NJ",,Voorhees Township,NJ
+"OUTSIDE UN IN MANHATTAN, NYC, NY","Outside United Nations Headquarters, Manhattan",New York,NY
+"FAYETTEVILLE, NORTH CAROLINA",,Fayetteville,NC
+COLUMBIA UNIVERSITY,Columbia University,New York,NY
+ALASKA,,,AK
+"TRENTON, NEW JERSEY",,Trenton,NJ
+HAWAII,,,HI
+GEORGETOWN,Georgetown,Washington,DC
+"MATTAPAN SECTION OF BOSTON, MA",Mattapan,Boston,MA
+"BROOKLYN AND QUEENS, NY",,New York,NY
+maryland,,,MD
+"Madison, Wisconsin",,Madison,WI
+"AUSTIN HIGH SCHOOL, MAGNOLIA, TX",Austin High School,Magnolia,TX
+RUTGERS,Rutgers University,,NJ
+OBERLIN,,Oberlin,OH
+AT DOZEN OF SCHOOLS ACROSS VIRGINIA,,,VA
+"ITHACA, NY",,Ithaca,NY
+FROM TEANECK TO FEDERAL OFFICE BUILDING,,,NJ
+SUNY - STONY BROOK,State University of New York at Stony Brook,Stony Brook,NY
+"MEDFORD, MA",,Medford,MA
+PHOENIX,,Phoenix,AZ
+"JAVITS CENTER, MANHATTAN, NYC, NY","Javits Center, Manhattan",New York,NY
+UNIVERSITY OF CHICAGO,University of Chicago,Chicago,IL
+MOUNT HOLYOKE,Mount Holyoke College,South Hadley,MA
+"STATE UNIVERSITY COLLEGE, GENESEO, NY",State University College at Geneseo,Geneseo,NY
+GA,,,GA
+RENO FEDERAL DISTRICT COURT,Federal District Court,Reno,NV
+"FEDERAL DISTRICT COURT, MANHATTAN","Federal District Court, Manhattan",New York,NY
+"FEDERAL DISTRICT COURT IN MANHATTAN, NEW YORK","Federal District Court, Manhattan",New York,NY
+"RIVERHEAD, L.I.",,Riverhead,NY
+ALBANY,,Albany,NY
+"LOS ANGELES, CALIFORNIA",,Los Angeles,CA
+LAS VEGAS,,Las Vegas,NV
+"WILLIAMSBURG, VA",,Williamsburg,VA
+"BESONHURST, BROOKLYN IN NEW YORK CITY, NEW YORK","Bensonhurst, Brooklyn",New York,NY
+NEW YORK - GREENWICH VILLAGE,Greenwich Village,New York,NY
+"NY, NY",,New York,NY
+"SELMA, ALABAMA",,Selma,AL
+CALIFORNIA STATE BOARD OF EDUCATION,California State Board of Education,,CA
+MISSISSIPPI,,,MS
+TENNESSEE,,,TN
+TEXAS,,,TX
+GREYHOUND TICKET COUNTER,Greyhound ticket counter,,
+WASHINGTON D.C.,,Washington,DC
+"NATIONAL MALL, WASHINGTON DC",National Mall,Washington,DC
+DALLAS,,Dallas,TX
+4 ABORTION CLINICS ON LONG ISLAND,,,NY
+philadelphia,,Philadelphia,PA
+Milwaukee,,Milwaukee,WI
+"CONCORD, N.C",,Concord,NC
+"QUEENS, NEW YORK",Queens,New York,NY
+RACIALLY MIXED SUBURB NEAR LA,,,CA
+"THERMAL, CA",,Thermal,CA
+TRIBECA,Tribeca,New York,NY
+"TRINITY COLLEGE - HARTFORT, CT",Trinity College,Hartford,CT
+PHOENIX ARIZONA,,Phoenix,AZ
+UNIVERSITY OF MASSACHUSETTS,University of Massachusetts,Amherst,MA
+"WICHTA, KS",,Wichita,KS
+"New York, New York",,New York,NY
+FEDERAL DISTRICT COURT IN MANHATTAN,Federal District Court,New York,NY
+WOMENS MEDICAL PAVILION ABORTION CLINIC,Women's Medical Pavilion abortion clinic,Dobbs Ferry,NY
+OUTSIDE CITY HALL,City Hall,,
+TUFTS UNIVERSITY,Tufts University,Medford,MA
+WEST 162ND STREET AND ST. NICHOLAS AVE.,West 162nd Street and Saint Nicholas Avenue,New York,NY
+"KLEIN MONUMENTS, BROOKLYN, NYC, NY","Klein Monuments, Brooklyn",New York,NY
+"MILLS COLLEGE, OAKLAND, CA",Mills College,Oakland,CA
+Vermont,,,VT
+"BURLINGTON, VT",,Burlington,VT
+"SARAH J. HALE HIGH SCHOOL, 3RD AVENUE AND DEAN STREET IN COBBLE HILL","Sarah J. Hale High School, 3rd Avenue and Dean Street, Cobble Hill",New York,NY
+OREGON,,,OR
+"SAN JUAN, PUERTO RICO",,San Juan,
+"WACO, TX",,Waco,TX
+OUTSIDE WALMART STORES NATIONWIDE,,,
+"FLORIDA, THE UNIVERSITY OF MIAMI",University of Miami,Coral Gables,FL
+AT AN ALABAMA PRISON,,,AL
+"NEWARK, NEW JERSEY",,Newark,NJ
+"UNIVERSITY OF MINNESOTA. MINNEAPOLIS, MINN",University of Minnesota,Minneapolis,MN
+"MINNEAPOLIS, MINN",,Minneapolis,MN
+"PORTLAND, OR",,Portland,OR
+"MOROCCO, INDIANA",,Morocco,IN
+ARKANSAS,,,AR
+"RICHMOND HEIGHTS, ST. LOUIS",,Richmond Heights,MO
+SACRAMENTO,,Sacramento,CA
+CROWN HEIGHTS IN NYC,Crown Heights,New York,NY
+FROM NY HILTON UP TO COLUMBUS CIRCLE,Manhattan,New York,NY
+NEVADA,,,NV
+BROOKLYN,Brooklyn,New York,NY
+"ON STAIRWAY OF CAPITOL IN HARRISBURG, PA",Pennsylvania State Capitol stairway,Harrisburg,PA
+"STATEHOUSE STEPS IN AUGUSTA, ME",Maine State House steps,Augusta,ME
+manhattan,Manhattan,New York,NY
+Connecticut,,,CT
+"YONKERS, NY",,Yonkers,NY
+"DOBBS FERRY, NY",,Dobbs Ferry,NY
+"WAST 44TH STREET- HEADQUARTERS OF NEWSPAPER GUILD OF NEW YORK NYC, NY","Newspaper Guild of New York headquarters, West 44th Street",New York,NY
+"TEANECK, N.J.",,Teaneck,NJ
+MIDDLEBURY COLLEGE,Middlebury College,Middlebury,VT
+"NORTH STONINGTON, CONNECTICUT",,North Stonington,CT
+THE NEVADA TEST SITE,Nevada Test Site,,NV
+"ATLANTA, GEORGIA",,Atlanta,GA
+"FLATBUSH, BROOKLYN, NY","Flatbush, Brooklyn",New York,NY
+"MELBOURNE, FLORIDA",,Melbourne,FL
+"FORT PIERCE, FLORIDA",,Fort Pierce,FL
+OUTSIDE AFFILIATED MEDICAL HEALTH SERVICES CLINIC IN MILWAUKEE,Affiliated Medical Health Services Clinic,Milwaukee,WI
+CONNECTICUT,,,CT
+"LITTLE ROCK, ARKANSAS, 4 CLINICS",,Little Rock,AR
+"THROUGH MIDTOWN AND LOWER MANHATTAN, NYC, NY",Manhattan,New York,NY
+NEAR TOMPKINS SQUARE PARK 7TH STREET AND AVE A,"Tompkins Square Park, 7th Street and Avenue A",New York,NY
+"BIRMINGHAM, ALA",,Birmingham,AL
+BIRMINGHAM,,Birmingham,AL
+"LINN PARK, BIRMINGHAM, ALA",Linn Park,Birmingham,AL
+OUTSIDE SUBWAY STATION AT BROADWAY AND 72D ST.,Subway station at Broadway and 72nd Street,New York,NY
+"ON BOAT IN QUEENS, NEW YORK",Queens,New York,NY
+Kentucky,,,KY
+"DENVER, COLORADO",,Denver,CO
+MISSOURI REHABILITATION CENTER,Missouri Rehabilitation Center,Mount Vernon,MO
+"Austin Texas, University of Texas",University of Texas,Austin,TX
+"NEW ORLEANS, LA",,New Orleans,LA
+"NEW ORLEANS, LOUISIANA",,New Orleans,LA
+"LINCOLN HEIGHTS, LOS ANGELES",Lincoln Heights,Los Angeles,CA
+KENT STATE UNIV,Kent State University,Kent,OH
+UCLA,"University of California, Los Angeles",Los Angeles,CA
+IN FRONT OF WHITE HOUSE,White House,Washington,DC
+"MELBORNE, FL",,Melbourne,FL
+"MELBOURNE, FL",,Melbourne,FL
+BEHINDT HE WHTIE HOUSE,White House,Washington,DC
+"BATON ROUGE, LA",,Baton Rouge,LA
+ATLANTA,,Atlanta,GA
+US SUPREME COURT,United States Supreme Court,Washington,DC
+"ST. JOHN MARONS ROMAN CATHOLIC CHURCH, BUFFALO",St. John Maron Roman Catholic Church,Buffalo,NY
+ILLINOIS,,,IL
+"BOSTON, MA",,Boston,MA
+"IOWA CITY, IA",,Iowa City,IA
+WHITE HOUSE,White House,Washington,DC
+"ROCKAWAY BEACH, QUEENS, NYC","Rockaway Beach, Queens",New York,NY
+mt. Vernon,,Mount Vernon,NY
+"BOROUGH OF MANHATTAN COMMUNITY COLLEGE, NYC, NY",Borough of Manhattan Community College,New York,NY
+"CITY HALL, MANHATTAN, NYC, NY","City Hall, Manhattan",New York,NY
+NJ,,,NJ
+"COACHELLA, CA",,Coachella,CA
+university of texas,University of Texas,Austin,TX
+"LITTLE ROCK, ARK",,Little Rock,AR
+UNIVERSITY OF RHODE ISLAND,University of Rhode Island,Kingston,RI
+"SOUTH BRONX, NY",South Bronx,New York,NY
+IN FRONT OF 345 7TH AVE. IN FUR DISTRICT,"345 Seventh Avenue, Fur District",New York,NY
+RIVERDALE,Riverdale,New York,NY
+Manhattan,Manhattan,New York,NY
+"SALT LAKE CITY, UT",,Salt Lake City,UT
+MACY'S (NEW YORK),Macy's,New York,NY
+"MIAMI, FLORIDA",,Miami,FL
+"JERSEY CITY, NJ",,Jersey City,NJ
+"MICHIGAN STATE UNIVERSITY EAST LANSING, MI",Michigan State University,East Lansing,MI
+"LONG ISLAN, AAA PREGNANCY OPTIONS",AAA Pregnancy Options,,NY
+TX,,,TX
+SAN JOSE,,San Jose,CA
+MICHIGAN,,,MI
+"SEATTLE, WASHINGTON",,Seattle,WA
+OUTSIDE WICHITA FAMILY PLANNING CLINIC,Wichita Family Planning Clinic,Wichita,KS
+"CHINATOWN, NYC",Chinatown,New York,NY
+CITY HALL,City Hall,New York,NY
+BOARD OF EDUCATION HQ,Board of Education Headquarters,New York,NY
+"TEXAS WOMAN'S UNIVERSITY, DENTON, TX",Texas Woman's University,Denton,TX
+EBENEZER BAPTIST CHURCH,Ebenezer Baptist Church,Atlanta,GA
+JERSEY CITY,,Jersey City,NJ
+"RUTGERS UNIV,, NEW JERSEY",Rutgers University,New Brunswick,NJ
+"MIDDLETOWN, CT - WESLEYAN U.",Wesleyan University,Middletown,CT
+"NOVATO, CALIFORNIA",,Novato,CA
+"LOS ALTOS, CALIFORNIA",,Los Altos,CA
+"EAST VILLAGE, NEW YORK",East Village,New York,NY
+"EAST VILLAGE, NY",East Village,New York,NY
+HARLEM,Harlem,New York,NY
+brooklyn,Brooklyn,New York,NY
+BERKELEY,,Berkeley,CA
+"CROWN HEIGHTS, BROOKLYN","Crown Heights, Brooklyn",New York,NY
+"BRONX, NYC, NY",Bronx,New York,NY
+UNIVERSITY OF WISCONSIN,University of Wisconsin,Madison,WI
+ST PAUL,,Saint Paul,MN
+Berkeley,,Berkeley,CA
+UNITED STATES,,,
+"PARK EAST SECTION OF BRONX, NYC, NY","Park East section, Bronx",New York,NY
+"VALRICO, FL",,Valrico,FL
+COLLEGE OF THE HOLY CROSS,College of the Holy Cross,Worcester,MA
+"BRONX, NY",Bronx,New York,NY
+"OKLAHOMA CITY, OKLAHOMA",,Oklahoma City,OK
+"BROOKLINE, MA",,Brookline,MA
+FRIENDS MEETING HOUSE,Friends Meeting House,,
+BROWN UNIVERSITY,Brown University,Providence,RI
+"BUFFALO, NY",,Buffalo,NY
+"POLK COUNTY, FL",,,FL
+NATIONWIDE,,,
+VIRGINIA,,,VA
+BALTIMORE,,Baltimore,MD
+"GAINESVILLE, FLA",,Gainesville,FL
+"FAIR EMPLOYMENT AND HOUSING OFFICE IN SACTO, CALIFORNIA",Fair Employment and Housing Office,Sacramento,CA
+"STOCKTON, CA",,Stockton,CA
+MILWAUKEE,,Milwaukee,WI
+"UNIVERSITY OF ARIZONA, TUCSON, AZ",University of Arizona,Tucson,AZ
+"BOSTON, MASSACHUSSETTS",,Boston,MA
+"CROWN HEIGHTS, BROOKLYN, NY","Crown Heights, Brooklyn",New York,NY
+"YORK,PA AND DENVER, CO AND ILLINOIS",,,
+ALL OVER THE US,,,
+nationwide,,,
+"ATLANTIC BEACH, NY",,Atlantic Beach,NY
+"CHELSEA, NY",Chelsea,New York,NY
+CALIF.,,,CA
+PUBLIC SCHOOL 156,Public School 156,New York,NY
+UNKNOWN,,,
+"MCGRAW GLASS PLANT, DETROIT MI",McGraw Glass Plant,Detroit,MI
+BOSTON,,Boston,MA
+"U.S. DISTRICT COURT IN PORTLAND, OR",U.S. District Court,Portland,OR
+IN FRONT OF PRINCETON MAIN LIBRARY,Princeton University Main Library,Princeton,NJ
+WESTCHESTER COUNTY NY,,,NY
+"MINNEAPOLIS, MN",,Minneapolis,MN
+"PORTLAND, OREGON",,Portland,OR
+SUNNY ONEONTA,State University of New York at Oneonta,Oneonta,NY
+"OLIVET COLLEGE, OLIVET, MICH",Olivet College,Olivet,MI
+"Nucla, CO",,Nucla,CO
+UNIVERSITY OF HOUSTON,University of Houston,Houston,TX
+"CRANDON, WI",,Crandon,WI
+"ABORTION CLINIC IN FARGO, N.D.",Abortion clinic,Fargo,ND
+"CORNELL UNIVERSITY, NY",Cornell University,Ithaca,NY
+QUEENS,Queens,New York,NY
+"HAGERSTOWN, MD",,Hagerstown,MD
+CA 9TH CIRCUIT COURT,Ninth Circuit Court,,CA
+UNIVERSITY OF MARYLAND--BALTIMORE,"University of Maryland, Baltimore",Baltimore,MD
+CINCINNATI,,Cincinnati,OH
+WASHINGTON DC - SUPREME COURT,Supreme Court,Washington,DC
+"MINNEAPOLIS, MINNESOTA",,Minneapolis,MN
+DUBUQUE IA,,Dubuque,IA
+ON A BLACK FAMILYS LAWN,Lawn of a Black family's home,,
+"BROOKLYN, N.Y. (CROWN HEIGHTS), NEAR A SYNAGOGUE","Crown Heights, Brooklyn",New York,NY
+"CITY COLLEGE OF NY, NYC",City College of New York,New York,NY
+ALBANY STATE CAPITOL,New York State Capitol,Albany,NY
+seattle,,Seattle,WA
+washington dc,,Washington,DC
+"SANFORD, FLORIDA",,Sanford,FL
+"PENTAGON, WASHINGTON, DC",Pentagon,Arlington,VA
+CATHEDRAL OF ST. JOHN THE DIVINE,Cathedral of St. John the Divine,New York,NY
+BONSTON,,Boston,MA
+"WESTFIELD, MA",,Westfield,MA
+"FLATBUSH SECTION OF BROOKLYN COLLEGE CAMPUS, HILLEL HOUSE","Hillel House, Brooklyn College, Flatbush, Brooklyn",New York,NY
+NYC HUMAN RIGHTS COMMISSION,New York City Human Rights Commission,New York,NY
+"SF, CA",,San Francisco,CA
+"OUSTIDE DENNY'S ON WHITE HORSE PIKE, ATLANTIC CITY","Denny's, White Horse Pike",Atlantic City,NJ
+"PALM SPRINGS, CA",,Palm Springs,CA
+GOV. ANN RICHARDS RECEPTION ROOM,"Governor's Reception Room, Texas State Capitol",Austin,TX
+21 CITIES,,,
+MINNESOTA,,,MN
+REHABILITATION CENTER,Rehabilitation Center,,
+"SMITHTOWN, LONG ISLAND, NY",,Smithtown,NY
+BRONX COURT HOUSE,Bronx County Courthouse,New York,NY
+TAMPA,,Tampa,FL
+"HARLEM, NEW YORK CITY",Harlem,New York,NY
+"WEST PALM BEACH, FL",,West Palm Beach,FL
+BROOKLYN COLLEGE,Brooklyn College,New York,NY
+"SYRACUSE, NY",,Syracuse,NY
+"NORRISTOWN, PA",,Norristown,PA
+"CAPITOL HILL, WASHINGTON DC",Capitol Hill,Washington,DC
+boston,,Boston,MA
+"SANFORD, FLORIDA (NEAR ORLANDO)",,Sanford,FL
+"TALLAHASEE, FLORIDA",,Tallahassee,FL
+"FLUSHING, QUEENS","Flushing, Queens",New York,NY
+HOUSTON,,Houston,TX
+"DORCHESTER, BOSTON",Dorchester,Boston,MA
+"STATE UNIVERSITY OF NEW YORK AT ALBANY, ALBANY, NY",State University of New York at Albany,Albany,NY
+FEDERAL DISTRICT COURT IN CALIFORNIA,Federal District Court,,CA
+"skokie, il",,Skokie,IL
+"NAPLES, IDAHO",,Naples,ID
+"BOSTON, MASSACHUSETTS",,Boston,MA
+"OMAHA, NEBRASKA",,Omaha,NE
+"DUTCHESS COUNTY, NEW YORK",,,NY
+NATIONAL,,,
+"GAINESVILLE, FL",,Gainesville,FL
+"U. of Michigan, Ann Arbor",University of Michigan,Ann Arbor,MI
+OUTSIDE STATEHOUSE,Outside Statehouse,,
+GEORGIA,,,GA
+"KERN COUNTY JAIL IN LERDO, CALIFORNIA",Kern County Jail,Lerdo,CA
+YALE,Yale University,New Haven,CT
+YALE UNIVERSITY,Yale University,New Haven,CT
+"OCEAN CITY, NJ",,Ocean City,NJ
+"NYC, NY",,New York,NY
+"NEW YORK, NEW YORK ARLINGTON, VIRGINIA",,,
+"BROOKLYN, NYC, NY, MIDWOOD SECTION","Midwood, Brooklyn",New York,NY
+"FALL RIVER, MASSACHUSETTS",,Fall River,MA
+"HALLANDALE, FL",,Hallandale,FL
+"NEWBURGH, NY",,Newburgh,NY
+MA,,,MA
+"KIRYAS JOEL, NY",,Kiryas Joel,NY
+"Old Bridge, New York",,Old Bridge,NJ
+"JACKSON HEIGHTS, QUEENS, 37TH AVE (89TH ST TO 75TH ST)","37th Avenue (89th Street to 75th Street), Jackson Heights, Queens",New York,NY
+"OVETT, MISSISSIPPI",,Ovett,MS
+"WHITE PLAINS, NY",,White Plains,NY
+"WILLIAMSBURG, BROOKLYN, NYC, NY","Williamsburg, Brooklyn",New York,NY
+CORNELL UNIVERSITY,Cornell University,Ithaca,NY
+"SAN FRANCISCO, CA",,San Francisco,CA
+VA,,,VA
+"PITTSFIELD, MA",,Pittsfield,MA
+"HOUSTON, TX",,Houston,TX
+"MURRAY HILL, CHELSEA, TURTLE BAY, MANNE PARK",,New York,NY
+"OUTSIDE ABORTION CLINIC IN PENSACOLA, FL",Abortion clinic,Pensacola,FL
+"DAVIS, CALIFORNIA - UC DAVIS","University of California, Davis",Davis,CA
+IDAHO,,,ID
+BUFFALO AT GYN WOMENSERVICES,GYN Womenservices,Buffalo,NY
+"AVON, CONNECTICUT",,Avon,CT
+UNIVERSITY OF MARYLAND,University of Maryland,College Park,MD
+QUEENS CITY COUNCIL HEARING,Queens,New York,NY
+Corpus Christi,,Corpus Christi,TX
+"HOUSTON, TEXAS",,Houston,TX
+"LACROSSE, WI",,La Crosse,WI
+St. Paul,,St. Paul,MN
+"OUTSIDE HYATT REGENCY HOTEL, MINNEAPOLIS, MIN",Hyatt Regency Hotel,Minneapolis,MN
+"TROY, NEW YORK",,Troy,NY
+LOUISIANA STATE PENITENTIARY AT ANGOLA,Louisiana State Penitentiary,Angola,LA
+HUDSON COUNTY JAIL,Hudson County Jail,,NJ
+"NORTHWESTERN UNIVERSITY, EVANSTON, ILL",Northwestern University,Evanston,IL
+"NORTHWESTERN UNIVERSITY, EVANSTON, IL",Northwestern University,Evanston,IL
+TACOMA NAACP OFFICE,NAACP Office,Tacoma,WA
+"NEW HAVEN, CT",,New Haven,CT
