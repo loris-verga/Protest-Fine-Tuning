@@ -15,9 +15,9 @@ import anthropic
 import pandas as pd
 from pydantic import BaseModel
 
-from src.data_loading import DATA_DIR, load_doca
+from src.data_loading import PREPROCESSED_DIR, load_doca
 
-OUT_PATH = DATA_DIR / "doca_where_normalized.csv"
+OUT_PATH = PREPROCESSED_DIR / "doca_where_normalized.csv"
 MODEL = "claude-opus-5-5"
 
 # Two-letter US postal codes (+ DC).
