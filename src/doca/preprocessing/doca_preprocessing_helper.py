@@ -9,7 +9,7 @@ from pathlib import Path
 import pandas as pd
 
 from src.data_loading import PREPROCESSED_DIR, load_doca
-from src.doca.match_original import PARTICES_LABELS, load_original_doca, match_original
+from src.doca.preprocessing.match_original import PARTICES_LABELS, load_original_doca, match_original
 
 ########################################
 # Hand fixes
@@ -112,7 +112,7 @@ def add_normalized_where(df: pd.DataFrame, path: str | Path | None = None) -> pd
                           dtype=str, keep_default_na=False, na_values=[""])
     missing = set(df["where"].dropna()) - set(mapping["where"])
     if missing:
-        raise ValueError(f"{len(missing)} labels not normalized yet, run src/doca/normalize_where.py")
+        raise ValueError(f"{len(missing)} labels not normalized yet, run src/doca/preprocessing/normalize_where.py")
     return df.join(mapping.set_index("where"), on="where")
 
 
@@ -156,7 +156,7 @@ def add_normalized_smonames(df: pd.DataFrame, path: str | Path | None = None) ->
     mapping = mapping.groupby("smoname")["canonical"].agg(list)
     missing = set(df[cols].stack().dropna()) - set(mapping.index)
     if missing:
-        raise ValueError(f"{len(missing)} names not normalized yet, run src/doca/normalize_smonames.py")
+        raise ValueError(f"{len(missing)} names not normalized yet, run src/doca/preprocessing/normalize_smonames.py")
 
     def normalize_row(names: pd.Series) -> list[str]:
         out = [org for name in names.dropna() for org in mapping[name]]
