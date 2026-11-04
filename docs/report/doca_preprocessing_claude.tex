@@ -1,0 +1,27 @@
+% Claude's reference version of the DOCA preprocessing section (not the team draft).
+% Kept separately to reuse when writing the final report; updated when feedback on the draft is asked.
+
+\subsubsection{Preprocessing}
+
+\paragraph{Multi-événements}
+DOCA contient une ligne par événement : un article qui décrit plusieurs événements apparaît sur plusieurs lignes avec le même texte. Sur 821 lignes (722 articles), 80 articles ont plusieurs lignes (179 lignes au total) ; 2 sont des doublons exacts, donc 78 articles décrivent réellement plusieurs événements. La sortie attendue devient alors un ensemble d'événements, ce qui complique l'entraînement et l'évaluation. Nous commençons par les 644 articles à un seul événement.
+
+\paragraph{Date}
+\texttt{date\_evenement} est complète (AAAA-MM-JJ) pour 560 lignes, partielle pour 219 (126 AAAA-MM, 93 AAAA) et absente pour 42. Les codeurs connaissaient la date de publication, mais l'année n'est écrite dans le texte que pour 117 des 779 lignes qui en ont une (15\,\%). Nous ne prédisons donc pas l'année, seulement le mois et le jour.
+% À décider : tolérance de ±1-2 jours sur le jour.
+
+\paragraph{Lieu}
+Le champ libre \texttt{where}, rempli par les codeurs, est incohérent à deux niveaux. L'orthographe varie pour un même lieu (\texttt{NYC}, \texttt{NY city}, \texttt{NEW YORK CITY, NY}), et le niveau de précision aussi : parfois seulement l'État (\texttt{CA}), parfois la ville, parfois un lieu précis (\texttt{COLUMBIA UNIVERSITY}). Il est donc difficile de comparer la prédiction du modèle à la vérité terrain ; une simple normalisation des chaînes ne réduit les 443 labels distincts (articles à un seul événement) qu'à 406.
+
+Nous utilisons un LLM (Claude Opus 5.5, sortie structurée) pour transformer chacun des 536 labels distincts en trois champs : \texttt{state} (code postal à deux lettres, par ex.\ AL pour l'Alabama, choisi dans une liste fermée), \texttt{city}, et \texttt{venue} (tout ce qui est plus précis que la ville : bâtiment, campus, rue, quartier). Le LLM ne voit que le label, jamais l'article, pour que la vérité terrain reste celle des codeurs. Règles du prompt : ne jamais ajouter un niveau que le label ne donne pas, compléter un niveau plus large quand il est certain (Columbia University $\rightarrow$ New York, NY), et pour un label ambigu (WASHINGTON), choisir la lecture clairement la plus probable dans un article du New York Times, sinon laisser le niveau vide. On obtient 199 villes distinctes. Sur les 644 articles, 613 ont un État, 538 une ville et 212 une venue.
+
+Une première version donnait aussi au LLM le début de l'article. Entre les deux versions, 57 labels sur 536 diffèrent, surtout sur la venue (44, souvent une simple variation de formulation). Pour la ville et l'État, la version avec article complétait des labels sans nom de lieu (DA'S OFFICE $\rightarrow$ Queens, New York) grâce à l'article ; sans article, ces niveaux restent vides, ce qui est le comportement voulu. Seules 18 lignes des articles à un seul événement changent de ville ou d'État. Une variante d'orthographe subsiste (St.\ Paul / Saint Paul) ; la normalisation St.\ $\rightarrow$ Saint de l'évaluation la gère.
+
+La comparaison des deux versions a aussi fait apparaître des erreurs ou imprécisions des codeurs : une faute de frappe (EAST 9TH ST pour un article sur East 96th Street), un quartier codé comme une ville (MAGNOLIA, TX pour le quartier Magnolia de Houston, alors que Magnolia est aussi une ville du Texas) et un label trop vague (WESLEYAN, résolu en Wesleyan University, CT, alors que l'article parle du Tennessee Wesleyan College à Athens, TN). Nous avons choisi de ne pas les corriger pour l'instant, afin de garder la vérité terrain des codeurs. Seule exception : pour PENTAGON, WASHINGTON, DC, le LLM a remplacé le lieu donné par le codeur par le lieu réel (Arlington, VA), et nous avons gardé ce résultat.
+
+\paragraph{Évaluation du lieu}
+Chaque niveau n'est évalué que lorsque la vérité terrain le contient. Pour \texttt{city} et \texttt{state} : correspondance exacte sur la paire (ville, État), après normalisation (casse, ponctuation, St.\ $\rightarrow$ Saint) et un petit dictionnaire d'alias (NYC $\rightarrow$ New York) ; l'État départage les homonymes (Kansas City MO/KS). Pour \texttt{venue} : F1 au niveau des mots (comme SQuAD), car un même lieu peut être décrit de plusieurs façons.
+
+\paragraph{Précision incohérente et entraînement}
+Certains codeurs n'ont noté que l'État alors que la ville figure dans l'article (\texttt{oregon} pour une manifestation à Roseburg) ; dans d'autres cas, l'État est vraiment le bon niveau (décision qui concerne toutes les prisons du Colorado). À l'évaluation ce n'est pas un problème, car le niveau absent est ignoré. À l'entraînement, en revanche, une cible \texttt{city = null} apprend au modèle à omettre une information présente dans le texte.
+% Piste : prédire city + state, et retirer de l'entraînement les 106 articles sans ville (76 avec seulement l'État).

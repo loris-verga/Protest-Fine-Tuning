@@ -4,7 +4,11 @@ Helper functions to preprocess the DOCA dataframe
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import pandas as pd
+
+from src.data_loading import DATA_DIR
 
 
 def split_date(df: pd.DataFrame, col: str = "date_evenement") -> pd.DataFrame:
@@ -41,3 +45,14 @@ def single_event_articles(df: pd.DataFrame, text_col: str = "texte") -> pd.DataF
     df = df.drop_duplicates()
     # keep=False flags every row whose text appears more than once.
     return df[~df.duplicated(text_col, keep=False)]
+
+
+def add_normalized_where(df: pd.DataFrame, path: str | Path | None = None) -> pd.DataFrame:
+    """Add venue, city, state from the mapping written by ``normalize_where.py``."""
+
+    mapping = pd.read_csv(path or DATA_DIR / "doca_where_normalized.csv",
+                          dtype=str, keep_default_na=False, na_values=[""])
+    missing = set(df["where"].dropna()) - set(mapping["where"])
+    if missing:
+        raise ValueError(f"{len(missing)} labels not normalized yet, run src/doca/normalize_where.py")
+    return df.join(mapping.set_index("where"), on="where")
