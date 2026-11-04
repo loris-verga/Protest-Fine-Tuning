@@ -19,6 +19,9 @@ Une première version donnait aussi au LLM le début de l'article. Entre les deu
 
 La comparaison des deux versions a aussi fait apparaître des erreurs ou imprécisions des codeurs : une faute de frappe (EAST 9TH ST pour un article sur East 96th Street), un quartier codé comme une ville (MAGNOLIA, TX pour le quartier Magnolia de Houston, alors que Magnolia est aussi une ville du Texas) et un label trop vague (WESLEYAN, résolu en Wesleyan University, CT, alors que l'article parle du Tennessee Wesleyan College à Athens, TN). Nous avons choisi de ne pas les corriger pour l'instant, afin de garder la vérité terrain des codeurs. Seule exception : pour PENTAGON, WASHINGTON, DC, le LLM a remplacé le lieu donné par le codeur par le lieu réel (Arlington, VA), et nous avons gardé ce résultat.
 
+\paragraph{Organisations}
+\texttt{smoname1} à \texttt{smoname4} donnent les organisations du mouvement social impliquées dans l'événement (au plus 4). Dans les articles à un seul événement, 255 sur 644 en ont au moins une, et le format dominant est le nom complet en majuscules (95\,\% des valeurs en majuscules, 5\,\% de sigles seuls comme NAACP ou ACLU). Corrections manuelles : séparation de la seule cellule contenant deux organisations (LOCAL 100 AND LOCAL 1199 \ldots) et suppression de 2 valeurs inutilisables (N, A). Restent à traiter : les sigles (ACLU / American Civil Liberties Union) et une douzaine de noms coupés vers 40 caractères (NATIONAL ASSOCIATION FOR THE ADVANCEMENT).
+
 \paragraph{Évaluation du lieu}
 Chaque niveau n'est évalué que lorsque la vérité terrain le contient. Pour \texttt{city} et \texttt{state} : correspondance exacte sur la paire (ville, État), après normalisation (casse, ponctuation, St.\ $\rightarrow$ Saint) et un petit dictionnaire d'alias (NYC $\rightarrow$ New York) ; l'État départage les homonymes (Kansas City MO/KS). Pour \texttt{venue} : F1 au niveau des mots (comme SQuAD), car un même lieu peut être décrit de plusieurs façons.
 
