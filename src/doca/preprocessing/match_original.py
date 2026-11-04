@@ -6,7 +6,7 @@ Candidates: same ``where`` and same event date, both copied as is from the origi
 Best candidate: the most fields that agree among smoname1-4, partices, police1 and the number of activities,
 plus how much of the original title is found at the start of the article (OCR errors, so not an exact test).
 Checked once: the act labels of every row with one best candidate are the labels of its act codes (act labels are not used to match).
-Run from the repo root to print the statistics:  uv run python -m src.doca.match_original
+Run from the repo root to print the statistics:  uv run python -m src.doca.preprocessing.match_original
 """
 
 from __future__ import annotations
