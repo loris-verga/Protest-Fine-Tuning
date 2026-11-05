@@ -3,9 +3,9 @@ Match the rows of provided_DOCA.csv (load_doca) to their event in the original D
 to get back columns the provided file dropped (e.g. particex, the exact number of participants).
 
 Candidates: same ``where`` and same event date, both copied as is from the original.
-Best candidate: the most fields that agree among smoname1-4, partices, police1 and the number of activities,
-plus how much of the original title is found at the start of the article (OCR errors, so not an exact test).
-Checked once: the act labels of every row with one best candidate are the labels of its act codes (act labels are not used to match).
+Best candidate: the one whose title is found best at the start of the article (OCR errors, so not an exact test).
+Checked once: also scoring the agreement of smoname1-4, partices, police1 and the number of activities gives the same matches;
+the act labels of every row it matched without a tie are the labels of its act codes (act labels are not used to match).
 Run from the repo root to print the statistics:  uv run python -m src.doca.preprocessing.match_original
 """
 
@@ -19,16 +19,6 @@ import pandas as pd
 
 from src.data_loading import ORIGINAL_DIR, load_doca
 
-# Labels of the partices codes, as written in provided_DOCA.csv.
-PARTICES_LABELS = {
-    "1": "Small, few handful (1-9 people)",
-    "2": "Group, committee (10-49 people)",
-    "3": "Large, gathering (50-99 people)",
-    "4": "Hundreds, mass, mob (100-999 people)",
-    "5": "Thousands (1,000-9,999 people)",
-    "6": "Tens of thousands (10,000 or more people)",
-}
-
 
 def load_original_doca(path: str | Path | None = None) -> pd.DataFrame:
     """Original DOCA: one event per row (eventid), codes kept as strings."""
@@ -37,15 +27,12 @@ def load_original_doca(path: str | Path | None = None) -> pd.DataFrame:
                        dtype=str, keep_default_na=False, na_values=["NA", ""])
 
 
-def _event_date(year, month, day) -> str:
-    """Event date written like date_evenement ("YYYY-MM-DD", "YYYY-MM", "YYYY"), "" when unknown."""
+def _event_date(original: pd.DataFrame) -> pd.Series:
+    """evyy, evmm, evdd written like date_evenement ("YYYY-MM-DD", "YYYY-MM" or "YYYY")."""
 
-    parts = []
-    for part in (year, month, day):
-        if pd.isna(part):
-            break
-        parts.append(part.zfill(2) if parts else part)
-    return "-".join(parts)
+    month = ("-" + original["evmm"].str.zfill(2)).fillna("")
+    day = ("-" + original["evdd"].str.zfill(2)).fillna("")
+    return original["evyy"] + month + day
 
 
 def _letters(text) -> str:
@@ -65,53 +52,29 @@ def _title_found(title, text) -> float:
 def match_original(df: pd.DataFrame, original: pd.DataFrame | None = None) -> pd.Series:
     """Rows of ``load_doca()`` as given -> eventid of their original event; NA without candidate."""
 
-    best = _best_candidates(df, original)
+    original = load_original_doca() if original is None else original
+
+    # Spaces collapsed ("SUBURB  NEAR LA" in the original, row 359).
+    events = pd.DataFrame({"eventid": original["eventid"], "title": original["title"],
+                           "where": original["where"].str.split().str.join(" "), "date": _event_date(original)})
+    rows = pd.DataFrame({"row": df.index, "texte": df["texte"],
+                         "where": df["where"].str.split().str.join(" "), "date": df["date_evenement"]})
+    # merge also pairs missing places (or dates) with each other.
+    pairs = rows.merge(events, on=["where", "date"])
+    pairs["score"] = [_title_found(title, text) for title, text in zip(pairs["title"], pairs["texte"])]
+    best = pairs.loc[pairs["score"] == pairs.groupby("row")["score"].transform("max"), ["row", "eventid"]]
     eventids = best.drop_duplicates("row", keep=False).set_index("row")["eventid"]
 
-    # A tie: rows of one article that the fields cannot tell apart, against the same events (6 times, 2 rows and 2 events).
+    # A tie: rows of one article, so with the same title, against the same events (13 times 2 rows, 4 times 3 rows).
     # The rows of an article follow the order of their eventids (all 74 articles with several rows matched),
     # so the i-th row gets the i-th event.
     tied = {}
     for row, ids in best[best.duplicated("row", keep=False)].groupby("row")["eventid"]:
         tied.setdefault(tuple(sorted(ids, key=int)), []).append(row)
-    for ids, rows in tied.items():
-        if len(rows) == len(ids):
-            eventids = pd.concat([eventids, pd.Series(ids, index=sorted(rows))])
+    for ids, tied_rows in tied.items():
+        if len(tied_rows) == len(ids):
+            eventids = pd.concat([eventids, pd.Series(ids, index=sorted(tied_rows))])
     return eventids.reindex(df.index)
-
-
-def _best_candidates(df: pd.DataFrame, original: pd.DataFrame | None = None) -> pd.DataFrame:
-    """Rows of ``load_doca()`` as given -> their best original events (columns row, eventid), several on a tie."""
-
-    original = load_original_doca() if original is None else original
-
-    def place(where: pd.Series) -> pd.Series:
-        # Spaces collapsed ("SUBURB  NEAR LA" in the original, row 359); "" so that missing places match.
-        return where.str.split().str.join(" ").fillna("")
-
-    orig = original.assign(
-        where=place(original["where"]),
-        date=[_event_date(*parts) for parts in zip(original["evyy"], original["evmm"], original["evdd"])],
-    )
-    rows = df.reset_index(names="row").assign(where=place(df["where"]).values,
-                                              date=df["date_evenement"].fillna("").values)
-    pairs = rows.merge(orig, on=["where", "date"], suffixes=("", "_orig"))
-
-    def same(a: pd.Series, b: pd.Series) -> pd.Series:
-        return a.astype("string").fillna("") == b.astype("string").fillna("")
-
-    smo = pd.concat([same(pairs[f"smoname{i}"], pairs[f"smoname{i}_orig"]) for i in range(1, 5)], axis=1)
-    n_acts = pairs[[f"act{i}_libelle" for i in range(1, 5)]].notna().sum(axis=1)
-    n_acts_orig = pairs[[f"act{i}" for i in range(1, 5)]].notna().sum(axis=1)
-    pairs["score"] = (
-        smo.all(axis=1).astype(int)
-        + same(pairs["partices_libelle"], pairs["partices"].map(PARTICES_LABELS))
-        + same(pairs["police1"], pairs["police1_orig"])
-        + (n_acts == n_acts_orig)
-        + [_title_found(title, text) for title, text in zip(pairs["title"], pairs["texte"])]
-    )
-
-    return pairs.loc[pairs["score"] == pairs.groupby("row")["score"].transform("max"), ["row", "eventid"]]
 
 
 def main() -> None:

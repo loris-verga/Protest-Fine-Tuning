@@ -11,7 +11,7 @@ import pandas as pd
 DATA_DIR = Path(
     os.environ.get(
         "PROTEST_DATA_DIR",
-        Path(__file__).resolve().parent.parent / "data_and_articles",
+        Path(__file__).resolve().parent.parent / "data",
     )
 )
 # Data files as given, and intermediate results we produce.
