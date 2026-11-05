@@ -9,7 +9,7 @@ from pathlib import Path
 import pandas as pd
 
 from src.data_loading import PREPROCESSED_DIR
-from src.doca.preprocessing.match_original import PARTICES_LABELS, load_original_doca, match_original
+from src.doca.preprocessing.match_original import load_original_doca, match_original
 
 ########################################
 # Original event
@@ -30,7 +30,7 @@ def add_eventid(df: pd.DataFrame) -> pd.DataFrame:
 # Hand fixes
 ########################################
 
-# Each fix was decided after reading the article (see docs/report/doca_coding_errors.md).
+# Each fix was decided after reading the article
 # (row, column) -> (value as given, fixed value), None = missing. Rows are the index of load_doca().
 DOCA_FIXES = {
     # Second characteristic equal to the first one.
@@ -78,7 +78,7 @@ def patch_doca(df: pd.DataFrame) -> pd.DataFrame:
 def single_event_articles(df: pd.DataFrame, text_col: str = "texte") -> pd.DataFrame:
     """Keep articles coded as exactly one event (one row per article text)."""
 
-    # Rows identical but for eventid are one event coded twice, or two events the file cannot tell apart (index 123/124).
+    # Rows identical but for eventid are one event coded twice
     df = df.drop_duplicates(df.columns.drop("eventid", errors="ignore"))
     # keep=False flags every row whose text appears more than once.
     return df[~df.duplicated(text_col, keep=False)]
@@ -118,8 +118,6 @@ def split_date(df: pd.DataFrame, col: str = "date_evenement") -> pd.DataFrame:
 
 def add_publication_date(df: pd.DataFrame) -> pd.DataFrame:
     """Add publication_date ("YYYY-MM-DD"), the day the NYT published the article, from the original DOCA, before texte.
-
-    An input of the model, not a target: the text gives relative dates ("yesterday", "Friday") and rarely the year.
     """
 
     original = load_original_doca()
@@ -127,7 +125,7 @@ def add_publication_date(df: pd.DataFrame) -> pd.DataFrame:
     dates = pd.to_datetime(parts, errors="coerce").dt.strftime("%Y-%m-%d").set_axis(original["eventid"])
 
     df = df.copy()
-    df.insert(df.columns.get_loc("texte"), "publication_date", df["eventid"].map(dates).astype("str"))
+    df.insert(list(df.columns).index("texte"), "publication_date", df["eventid"].map(dates).astype("str"))
     return df
 
 
@@ -136,13 +134,13 @@ def add_publication_date(df: pd.DataFrame) -> pd.DataFrame:
 ########################################
 
 def add_normalized_where(df: pd.DataFrame, path: str | Path | None = None) -> pd.DataFrame:
-    """Add venue, city, state from the mapping written by ``normalize_where.py``."""
+    """Add venue, city, state from the mapping written by ``normalize_where_LLM.py``."""
 
     mapping = pd.read_csv(path or PREPROCESSED_DIR / "doca_where_normalized.csv",
                           dtype=str, keep_default_na=False, na_values=[""])
     missing = set(df["where"].dropna()) - set(mapping["where"])
     if missing:
-        raise ValueError(f"{len(missing)} labels not normalized yet, run src/doca/preprocessing/normalize_where.py")
+        raise ValueError(f"{len(missing)} labels not normalized yet, run src/doca/preprocessing/normalize_where_LLM.py")
     return df.join(mapping.set_index("where"), on="where")
 
 
@@ -175,7 +173,7 @@ def clean_smonames(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def add_normalized_smonames(df: pd.DataFrame, path: str | Path | None = None) -> pd.DataFrame:
-    """Replace smoname1-4 by the organization names written by ``normalize_smonames.py``."""
+    """Replace smoname1-4 by the organization names written by ``normalize_smonames_LLM.py``."""
 
     cols = [f"smoname{i}" for i in range(1, 5)]
     mapping = pd.read_csv(path or PREPROCESSED_DIR / "doca_smo_normalized.csv",
@@ -186,7 +184,7 @@ def add_normalized_smonames(df: pd.DataFrame, path: str | Path | None = None) ->
     mapping = mapping.groupby("smoname")["canonical"].agg(list)
     missing = set(df[cols].stack().dropna()) - set(mapping.index)
     if missing:
-        raise ValueError(f"{len(missing)} names not normalized yet, run src/doca/preprocessing/normalize_smonames.py")
+        raise ValueError(f"{len(missing)} names not normalized yet, run src/doca/preprocessing/normalize_smonames_LLM.py")
 
     def normalize_row(names: pd.Series) -> list[str]:
         out = [org for name in names.dropna() for org in mapping[name]]
@@ -232,6 +230,17 @@ def clean_acts(df: pd.DataFrame) -> pd.DataFrame:
 # Participants (partices)
 ########################################
 
+# Labels of the partices codes 1-6, as written in provided_DOCA.csv.
+PARTICES_LABELS = [
+    "Small, few handful (1-9 people)",
+    "Group, committee (10-49 people)",
+    "Large, gathering (50-99 people)",
+    "Hundreds, mass, mob (100-999 people)",
+    "Thousands (1,000-9,999 people)",
+    "Tens of thousands (10,000 or more people)",
+]
+
+
 def fill_partices(df: pd.DataFrame) -> pd.DataFrame:
     """Fill partices_libelle with the category of the exact number of participants, taken from the original DOCA.
 
@@ -244,7 +253,7 @@ def fill_partices(df: pd.DataFrame) -> pd.DataFrame:
     exact = pd.to_numeric(df["eventid"].map(load_original_doca().set_index("eventid")["particex"]))
     # Same ranges as the partices codes; 0 participants stays missing.
     category = pd.cut(exact, bins=[1, 10, 50, 100, 1000, 10000, float("inf")], right=False,
-                      labels=list(PARTICES_LABELS.values()))
+                      labels=PARTICES_LABELS)
 
     df = df.copy()
     df["partices_libelle"] = df["partices_libelle"].fillna(category.astype(df["partices_libelle"].dtype))

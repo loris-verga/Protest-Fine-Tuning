@@ -1,5 +1,5 @@
 """
-Write the fine-tuning data to data_and_articles/finetune/, so the GPU machine needs only these files and the scripts
+Write the fine-tuning data to data/finetune/, so the GPU machine needs only these files and the scripts
 train.py, predict.py, evaluate.py (not the preprocessing):
 - system_prompt.txt: instructions and closed lists (prompt.system_prompt);
 - target_schema.json: JSON schema that forces the output (target.target_model);
@@ -31,10 +31,10 @@ def main() -> None:
     (OUT_DIR / "system_prompt.txt").write_text(system)
     (OUT_DIR / "target_schema.json").write_text(json.dumps(target_model(df).model_json_schema(), indent=1))
     with open(OUT_DIR / "examples.jsonl", "w") as f:
-        for row, r in df.iterrows():
+        for _, r in df.reset_index(names="row").iterrows():
             _, user, answer = chat_messages(r, system)
             fold = None if pd.isna(r["fold"]) else int(r["fold"])
-            f.write(json.dumps({"row": int(row), "split": r["split"], "fold": fold,
+            f.write(json.dumps({"row": int(r["row"]), "split": r["split"], "fold": fold,
                                 "user": user["content"], "answer": answer["content"]}, ensure_ascii=False) + "\n")
     print(f"{len(train)} train + {len(test)} test articles written to {OUT_DIR}")
 

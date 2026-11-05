@@ -9,8 +9,8 @@ from typing import Annotated, Literal
 import pandas as pd
 from pydantic import BaseModel, Field
 
-from src.doca.preprocessing.match_original import PARTICES_LABELS
-from src.doca.preprocessing.normalize_where import State
+from src.doca.preprocessing.doca_preprocessing import PARTICES_LABELS
+from src.doca.preprocessing.normalize_where_LLM import State
 
 # Fields in the order the model writes them.
 FIELDS = ["date", "location", "organizations", "initiating_groups", "activities", "claims", "participants", "police"]
@@ -27,7 +27,7 @@ def closed_lists(df: pd.DataFrame) -> dict[str, list[str]]:
         "initiating_groups": labels([f"igrp{g}c{c}_libelle" for g in range(1, 4) for c in (1, 2)]),
         "activities": labels([f"act{i}_libelle" for i in range(1, 5)]),
         "claims": labels([f"claim{i}_libelle" for i in range(1, 4)]),
-        "participants": list(PARTICES_LABELS.values()),
+        "participants": list(PARTICES_LABELS),
     }
 
 
@@ -35,7 +35,8 @@ def target_model(df: pd.DataFrame) -> type[BaseModel]:
     """Pydantic model of the target, with the closed lists of ``df``. Its JSON schema (``.model_json_schema()``)
     forces the output of the model."""
 
-    lists = {field: Literal[tuple(labels)] for field, labels in closed_lists(df).items()}
+    # Literal built at runtime from the labels of df: pydantic accepts it, a type checker cannot know the values.
+    lists = {field: Literal[tuple(labels)] for field, labels in closed_lists(df).items()}  # ty: ignore[invalid-type-form]
     Group, Activity, Claim, Size = (lists[f] for f in ("initiating_groups", "activities", "claims", "participants"))
 
     class Date(BaseModel):
