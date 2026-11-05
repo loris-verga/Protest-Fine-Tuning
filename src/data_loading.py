@@ -5,9 +5,9 @@ Helper functions to load dataset dataframes
 from __future__ import annotations
 import os
 from pathlib import Path
-
 import pandas as pd
 
+# Global variable that resolves the data 
 DATA_DIR = Path(
     os.environ.get(
         "PROTEST_DATA_DIR",
