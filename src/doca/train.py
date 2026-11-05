@@ -57,8 +57,8 @@ def main() -> None:
         raise SystemExit(f"longest example has {longest} tokens, more than --max-length {args.max_length}")
     print(f"{len(train_ds)} train, {len(holdout)} validation articles; longest {longest} tokens; eos {tokenizer.eos_token!r}")
 
-    # T4 has no bfloat16: float16 there.
-    bf16 = torch.cuda.is_bf16_supported()
+    # bfloat16 from Ampere (compute capability 8.0) on; float16 on T4. is_bf16_supported() says True on T4 (emulation).
+    bf16 = torch.cuda.get_device_capability()[0] >= 8
     dtype = torch.bfloat16 if bf16 else torch.float16
     quantization = None if args.no_4bit else BitsAndBytesConfig(
         load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=dtype, bnb_4bit_use_double_quant=True)
@@ -80,6 +80,11 @@ def main() -> None:
         peft_config=LoraConfig(r=args.rank, lora_alpha=2 * args.rank, lora_dropout=0.05,
                                target_modules="all-linear", task_type="CAUSAL_LM"),
     )
+    if not bf16:
+        # TRL puts QLoRA adapters in bfloat16; float16 training (T4) needs them in float32 for its gradient scaler.
+        for param in trainer.model.parameters():
+            if param.requires_grad:
+                param.data = param.data.float()
     trainer.train()
     trainer.save_model(str(out))
     (out / "run.json").write_text(json.dumps({**vars(args), "n_train": len(train_ds), "n_validation": len(holdout),

@@ -1,6 +1,6 @@
 # Erreurs et problèmes trouvés dans DOCA
 
-Registre pour le rapport. `index` = index de `load_doca()`, `eventid` = identifiant de l'événement dans le DOCA original (Stanford, `data_and_articles/original/downloaded_DOCA.csv`). Sauf mention contraire, toutes les lignes listées sont des articles à un seul événement.
+Registre pour le rapport. `index` = index de `load_doca()`, `eventid` = identifiant de l'événement dans le DOCA original (Stanford, `data/original/downloaded_DOCA.csv`). Sauf mention contraire, toutes les lignes listées sont des articles à un seul événement.
 
 Le fichier fourni n'est jamais modifié à la main : ses corrections sont appliquées par `patch_doca`, `clean_smonames` et `fix_claim_labels` dans le helper. Les sorties du LLM (`doca_smo_*.csv`) sont corrigées à la main directement, car un nouveau run du LLM ne donne de toute façon pas le même résultat. Les sorties brutes du dernier run sont archivées dans `archive/doca_smo_*_llm_raw.csv`.
 
@@ -70,9 +70,9 @@ Les organisations codées n'apparaissent pas dans l'article. L'erreur est déjà
 | Groupe initiateur : `igrp1c2` identique à `igrp1c1` (Social Movement Actors) | index 94 | mis à `NA` (`patch_doca`) |
 | Activités : `Missing activity` (code 99), même sens qu'un `act1` vide dans le DOCA original | 52 lignes (seule sur 48, à côté d'une vraie activité sur 249, 419, 676, 784) | mis à NaN (`clean_acts`) |
 | Activités : même activité deux fois, ou trou entre deux activités | doublon index 138 ; trous index 595, et 784 après retrait de `Missing activity` | dédoublonnées et recollées à gauche (`clean_acts`) |
-| Fautes d'orthographe dans les noms | `OPERATION RESUCE`, `KLU KLUX KLAN`, `PLANNED PARENTHOOD REDERATION OF AMERICA`, `NATIONAL RESOURCES DEFENSE COUNCIL`, `BLUE RIBBON COLITRAN`, `CAPITAL HILL WOMENS POLITICAL CAUCUS`, `CONNECTICUTT`, `AUDOBON`, `AMERCICANS`… | normalisation LLM (`normalize_smonames.py`) |
+| Fautes d'orthographe dans les noms | `OPERATION RESUCE`, `KLU KLUX KLAN`, `PLANNED PARENTHOOD REDERATION OF AMERICA`, `NATIONAL RESOURCES DEFENSE COUNCIL`, `BLUE RIBBON COLITRAN`, `CAPITAL HILL WOMENS POLITICAL CAUCUS`, `CONNECTICUTT`, `AUDOBON`, `AMERCICANS`… | normalisation LLM (`normalize_smonames_LLM.py`) |
 | Noms coupés vers 40 caractères | une douzaine (`LAWYERS COMMITTEE FOR CIVIL RIGHTS UNDER`) | complétés par la normalisation LLM seulement si certain |
-| Orthographe et précision incohérentes de `where` | 536 labels distincts | normalisation LLM en state / city / venue (`normalize_where.py`) |
+| Orthographe et précision incohérentes de `where` | 536 labels distincts | normalisation LLM en state / city / venue (`normalize_where_LLM.py`) |
 
 ### Corrigés à la main dans les sorties du LLM (`doca_smo_normalized.csv`, `doca_smo_canonical.csv`)
 

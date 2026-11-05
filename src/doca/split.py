@@ -9,7 +9,7 @@ import hashlib
 import pandas as pd
 
 from src.data_loading import PREPROCESSED_DIR, load_doca
-from src.doca.preprocessing.doca_preprocessing_helper import add_normalized_where, split_date
+from src.doca.preprocessing.doca_preprocessing import add_normalized_where, split_date
 
 
 def article_groups(df: pd.DataFrame) -> pd.Series:

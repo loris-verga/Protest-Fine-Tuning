@@ -4,7 +4,7 @@ Normalize DOCA organization names (smoname1-4) with Claude, in two passes.
 Pass 1: all distinct names in one call -> the set of unique organizations (CANON_PATH).
 Pass 2: each name -> one member of that set (OUT_PATH).
 Only the coded names are sent (no article), so the mapping stays faithful to the coders.
-Run from the repo root:  uv run python -m src.doca.preprocessing.normalize_smonames
+Run from the repo root:  uv run python -m src.doca.preprocessing.normalize_smonames_LLM
 Needs ANTHROPIC_API_KEY. Delete CANON_PATH to redo pass 1; a rerun of pass 2 only does the missing names.
 Both CSVs were then fixed by hand for a few names (see docs/report/doca_coding_errors.md).
 """
@@ -15,10 +15,11 @@ from concurrent.futures import ThreadPoolExecutor
 
 import anthropic
 import pandas as pd
+from anthropic.types.beta import BetaTextBlockParam
 from pydantic import BaseModel
 
 from src.data_loading import PREPROCESSED_DIR, load_doca
-from src.doca.preprocessing.doca_preprocessing_helper import clean_smonames
+from src.doca.preprocessing.doca_preprocessing import clean_smonames
 
 CANON_PATH = PREPROCESSED_DIR / "doca_smo_canonical.csv"
 OUT_PATH = PREPROCESSED_DIR / "doca_smo_normalized.csv"
@@ -48,9 +49,6 @@ You get one coded name. Answer with the organization of the list below that is t
 List:
 """
 
-# On a refusal, retry on a fallback model chosen by the API.
-OPTIONS = dict(model=MODEL, betas=["server-side-fallback-2026-07-01"], fallbacks="default")
-
 client = anthropic.Anthropic()
 
 
@@ -67,23 +65,31 @@ def unique_organizations(names: list[str]) -> list[str]:
 
     # The hard step: higher effort, streamed because the answer is long.
     with client.beta.messages.stream(
-        **OPTIONS,
+        model=MODEL,
         max_tokens=64000,
         output_config={"effort": "high"},
+        # On a refusal, retry on a fallback model chosen by the API.
+        betas=["server-side-fallback-2026-07-01"],
+        fallbacks="default",
         system=PASS1,
         messages=[{"role": "user", "content": "\n".join(names)}],
         output_format=Organizations,
     ) as stream:
-        return sorted(set(stream.get_final_message().parsed_output.names))
+        message = stream.get_final_message()
+    if message.parsed_output is None:
+        raise RuntimeError(f"pass 1 gave no parsed answer (stop_reason: {message.stop_reason})")
+    return sorted(set(message.parsed_output.names))
 
 
-def match(name: str, system: list[dict]) -> str | None:
+def match(name: str, system: list[BetaTextBlockParam]) -> str | None:
     """Pass 2: one coded name -> member of the set, or None (no match or refused)."""
 
     response = client.beta.messages.parse(
-        **OPTIONS,
+        model=MODEL,
         max_tokens=16000,
         output_config={"effort": "low"},
+        betas=["server-side-fallback-2026-07-01"],
+        fallbacks="default",
         system=system,
         messages=[{"role": "user", "content": f"Coded name: {name}"}],
         output_format=Match,
@@ -102,7 +108,7 @@ def main() -> None:
     print(f"{len(names)} coded names -> {len(canon)} organizations")
 
     # Same system prompt (with the set) for every call, so it is cached.
-    system = [{"type": "text", "text": PASS2 + "\n".join(canon), "cache_control": {"type": "ephemeral"}}]
+    system: list[BetaTextBlockParam] = [{"type": "text", "text": PASS2 + "\n".join(canon), "cache_control": {"type": "ephemeral"}}]
     done = set(pd.read_csv(OUT_PATH, dtype=str, keep_default_na=False)["smoname"]) if OUT_PATH.exists() else set()
     todo = [name for name in names if name not in done]
 
