@@ -35,7 +35,6 @@ def article_groups(df: pd.DataFrame) -> pd.Series:
     the model the answer of the other in test. Rows share a group when they have:
     - the same text (one article coded as several events);
     - the same year, month, day and city (most likely the same event); a row with a missing part links nothing.
-    Links chain (A and B same date and city, B and C same text), so groups are the connected rows.
     """
 
     key = [df[col] for col in ["year", "month", "day", "city"]]
@@ -61,7 +60,6 @@ def generate_doca_split(n_folds: int = 5, test_pct: int = 15) -> tuple[pd.DataFr
     Articles are split by group (``article_groups``), not one by one: all the rows of a group go to the same part
     and the same fold, so no event is in both train and test.
     Each group gets a number in 0-9999 from a hash of its content: the last two digits pick the part
-    (below ``test_pct``: test, so about test_pct % of the groups), the digits above pick the fold.
     The part of an article only depends on the content of its group, so removing or adding articles never moves the others.
     """
 
@@ -81,6 +79,6 @@ def generate_doca_split(n_folds: int = 5, test_pct: int = 15) -> tuple[pd.DataFr
 
 def load_doca_split() -> pd.DataFrame:
     """The split saved by doca_training.ipynb (SPLIT_PATH): train and test articles in one dataframe,
-    with ``split`` ("train" or "test") and ``fold`` (train only). Needs no raw data, unlike generate_doca_split."""
+    with ``split`` ("train" or "test") and ``fold`` (train only)."""
 
     return _read(SPLIT_PATH).astype({"fold": "Int64"})
