@@ -2,11 +2,11 @@
 Match the rows of provided_DOCA.csv (load_doca) to their event in the original DOCA (downloaded_DOCA.csv),
 to get back columns the provided file dropped (e.g. particex, the exact number of participants).
 
-Candidates: same ``where`` and same event date, both copied as is from the original.
-Best candidate: the one whose title is found best at the start of the article (OCR errors, so not an exact test).
+Candidates: same ``where`` and same event date, both copied as is from the original, so compared exactly.
+Best candidate: the one whose title is found best at the start of the article (the original has the title, not the text;
+OCR errors, so not an exact test).
 Checked once: also scoring the agreement of smoname1-4, partices, police1 and the number of activities gives the same matches;
 the act labels of every row it matched without a tie are the labels of its act codes (act labels are not used to match).
-Run from the repo root to print the statistics:  uv run python -m src.doca.preprocessing.match_original
 """
 
 from __future__ import annotations
