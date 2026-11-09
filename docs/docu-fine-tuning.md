@@ -27,9 +27,9 @@ we consider only a selected set of them to greatly reduce the computing cost.
 TBD
 
 ### Install Unsloth
-
+```bash
 pip install unsloth
-
+```
 
 
 ## Tokenizer
@@ -47,3 +47,16 @@ LSFT(θ)=−∑t=1Tlog⁡pθ(yt∣y<t),
 LSFT​(θ)=−t=1∑T​logpθ​(yt​∣y<t​),
 
 where ytyt​ is the target token at timestep tt, and the model is trained to predict the next token given the previous ones. In practice, padding tokens are masked out during loss computation.
+
+
+
+## Try out the fine-tuned model:
+
+```python
+from transformers import pipeline
+
+question = "If you had a time machine, but could only go to the past or the future once and never return, which would you choose and why?"
+generator = pipeline("text-generation", model="acloudfan/fine-tuned-chat-model") #, device="cuda")
+output = generator([{"role": "user", "content": question}], max_new_tokens=128, return_full_text=False)[0]
+print(output["generated_text"])
+```
