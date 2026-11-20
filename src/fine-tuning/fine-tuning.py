@@ -19,7 +19,7 @@ def main():
 
   model = FastLanguageModel.get_peft_model(
     model,
-    r = 16 # adapator size/rank; the bigger it is, the more parameters are trained => faster training but more memory usage
+    r = 16, # adapator size/rank; the bigger it is, the more parameters are trained => faster training but more memory usage
     target_modules = ["q_proj", "k_proj", "v_proj", "o_proj",
                       "gate_proj", "up_proj", "down_proj"],
     lora_alpha = 16,
@@ -40,7 +40,7 @@ def main():
     max_seq_length = max_seq_length,
     dataset_num_proc = 2,
     args = TrainingArguments(
-      per_device_eval_batch_size= = 2, # reduce if VRAM error
+      per_device_train_batch_size = 2, # reduce if VRAM error
       gradient_accumulation_steps = 4,
       warmup_steps = 5,
       max_steps = 60, # 60 for an initial test
@@ -48,7 +48,7 @@ def main():
       fp16 = not torch.cuda.is_bf16_supported(),
       bf16 = torch.cuda.is_bf16_supported(),
       logging_steps = 1, # showing loss at every step
-      optim = "adamw_8bit" # optimizer for 4bit training
+      optim = "adamw_8bit", # optimizer for 4bit training
       seed = SEED, # random seed for reproducibility
       output_dir = "outputs",
     ),
