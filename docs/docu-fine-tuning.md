@@ -49,6 +49,48 @@ LSFT​(θ)=−t=1∑T​logpθ​(yt​∣y<t​),
 where ytyt​ is the target token at timestep tt, and the model is trained to predict the next token given the previous ones. In practice, padding tokens are masked out during loss computation.
 
 
+## Chat Templates
+
+Chat templates are essential for structuring interactions between language models and users. Whether you’re
+building a simple chatbot or a complex AI agent, understanding how to properly format your conversations is
+crucial for getting the best results from your model. In this guide, we’ll explore what chat templates are,
+why they matter, and how to use them effectively. (from https://huggingface.co/learn/llm-course/en/chapter11/2)
+
+Why does it matter applying the template in our case ?
+> It matches how Qwen was trained. Qwen-Instruct already learned to follow instructions in this exact
+format. Using it means fine-tuning only has to teach the extraction task, not a new prompt layout.
+
+The format in question being:
+```
+<|im_start|>system
+Extract etime, place, ...<|im_end|>
+<|im_start|>user
+HYDERABAD : BJP leaders ...<|im_end|>
+<|im_start|>assistant
+{"etime": ["on Monday"], ...}<|im_end|>
+```
+
+### Why don't we convert the data to this format ourselves?
+
+The template **is** applied, just not by us: the trainer does it automatically.
+
+Our ChatML files (`data/chatml/glocon_chat_*.jsonl`, built by `src/build_chatML.py`) only store the
+conversation as a list of messages:
+```json
+{"messages": [{"role": "system", "content": "..."}, {"role": "user", "content": "..."}, {"role": "assistant", "content": "..."}]}
+```
+
+When TRL's `SFTTrainer` sees a column called `messages`, it calls the tokenizer's
+`apply_chat_template` on each example before training. The tokenizer comes from the model
+we load (Qwen), so it knows Qwen's exact template and adds the `<|im_start|>` / `<|im_end|>` tokens itself.
+
+Why this is better than storing the already-formatted text:
+- **No copy errors:** we never write the special tokens by hand, so a missing `<|im_end|>` or newline can't break the training data.
+- **Model-independent data:** the same file works if we switch to another model (Llama, Mistral...); only the tokenizer changes, and it applies its own template.
+- **Training on the answer only becomes easy:** since the trainer knows where each role starts, it can compute the loss on the assistant's JSON answer and ignore the prompt.
+
+`transform_to_qwen_chatml` in `build_chatML.py` is therefore only used to **look at** what the model
+will see (`python src/build_chatML.py --preview`), not to build the training data.
 
 ## Try out the fine-tuned model:
 
