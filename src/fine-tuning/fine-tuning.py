@@ -1,3 +1,4 @@
+from transformers import EarlyStoppingCallback
 from unsloth import FastLanguageModel
 from unsloth.chat_templates import train_on_responses_only
 import torch
@@ -54,6 +55,7 @@ def main(args):
     processing_class = tokenizer, # tokenizer used to apply the chat template and tokenize
     train_dataset = train_set, # conversations the model learns from
     eval_dataset = validation_set, # conversations used only to measure the validation loss
+    callbacks = [EarlyStoppingCallback(early_stopping_patience = 3)],
     args = SFTConfig( # TrainingArguments + SFT-specific options
       max_length = max_seq_length, # longer examples are truncated
       dataset_num_proc = 2, # number of CPU processes used to tokenize the dataset
@@ -61,9 +63,10 @@ def main(args):
       per_device_eval_batch_size = 2, # same, for the validation pass
       gradient_accumulation_steps = 4, # sum gradients over 4 batches before updating => effective batch size = 2 * 4 = 8
       eval_strategy = "steps", # evaluate on the validation set every `eval_steps` steps
-      eval_steps = 10, # 10 steps between two validation losses
+      eval_steps = 20, # 20 steps between two validation losses
       warmup_steps = 5, # learning rate grows from 0 to `learning_rate` during the first 5 steps (avoids unstable start)
-      max_steps = 60, # 60 for an initial test; replace by num_train_epochs = 2 or 3 for the full run
+      # max_steps = 60, # 60 for an initial test; replace by num_train_epochs = 2 or 3 for the full run
+      num_train_epochs=4, # 4 is probably too much for 695 examples, but we want to see if the model can overfit the training set
       learning_rate = 2e-4, # size of each weight update; 2e-4 is the usual value for LoRA
       fp16 = not torch.cuda.is_bf16_supported(), # 16-bit computations on GPUs without bf16 (e.g. Kaggle T4)
       bf16 = torch.cuda.is_bf16_supported(), # bf16 (more stable 16-bit format) when the GPU supports it
@@ -71,6 +74,12 @@ def main(args):
       optim = "adamw_8bit", # AdamW optimizer with 8-bit states, saves VRAM
       seed = SEED, # random seed for reproducibility
       output_dir = "outputs", # where checkpoints and logs are written
+      save_strategy="steps", # save a checkpoint every `save_steps` steps
+      save_steps=20,
+      save_total_limit=2, # keep only the 2 most recent checkpoints
+      load_best_model_at_end=True, # load the best checkpoint at the end of training (best = lowest validation loss)
+      metric_for_best_model="eval_loss", # the metric used to determine the best checkpoint
+      greater_is_better=False, # lower validation loss is better
     ),
   )
 
