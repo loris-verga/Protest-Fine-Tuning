@@ -9,24 +9,16 @@ Needs ANTHROPIC_API_KEY. Results are appended to OUT_PATH, so a rerun only does 
 from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor
-from typing import Literal
 
 import anthropic
 import pandas as pd
 from pydantic import BaseModel
 
 from src.data_loading import PREPROCESSED_DIR, load_doca
+from src.doca.target import State
 
 OUT_PATH = PREPROCESSED_DIR / "doca_where_normalized.csv"
 MODEL = "claude-opus-5-5"
-
-# Two-letter US postal codes (+ DC).
-State = Literal[
-    "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "FL", "GA", "HI", "ID", "IL",
-    "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT",
-    "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI",
-    "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY", "DC",
-]
 
 
 class Place(BaseModel):

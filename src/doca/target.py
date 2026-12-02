@@ -1,5 +1,5 @@
 """
-Target of the model for one DOCA article: the JSON it must write, built from a row of doca_preprocessed.csv
+This file is used to convert a row from the dataframe into a target for the LLM in JSON format.
 """
 
 from __future__ import annotations
@@ -9,15 +9,32 @@ from typing import Annotated, Literal
 import pandas as pd
 from pydantic import BaseModel, Field
 
-from src.doca.preprocessing.doca_preprocessing import PARTICES_LABELS
-from src.doca.preprocessing.normalize_where_LLM import State
+# Only pandas and pydantic: this file also runs on the GPU machine, without the preprocessing code.
+
+# Two-letter US postal codes (+ DC).
+State = Literal[
+    "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "FL", "GA", "HI", "ID", "IL",
+    "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT",
+    "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI",
+    "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY", "DC",
+]
+
+# Labels of the partices codes 1-6, as written in provided_DOCA.csv.
+PARTICES_LABELS = [
+    "Small, few handful (1-9 people)",
+    "Group, committee (10-49 people)",
+    "Large, gathering (50-99 people)",
+    "Hundreds, mass, mob (100-999 people)",
+    "Thousands (1,000-9,999 people)",
+    "Tens of thousands (10,000 or more people)",
+]
 
 # Fields in the order the model writes them.
-FIELDS = ["date", "location", "organizations", "initiating_groups", "activities", "claims", "participants", "police"]
+FIELDS = ["event_date", "location", "organizations", "initiating_groups", "activities", "claims", "participants", "police"]
 
 
 def closed_lists(df: pd.DataFrame) -> dict[str, list[str]]:
-    """Labels allowed for each coded field: the labels found in ``df`` (all of doca_preprocessed.csv, the answer
+    """Labels allowed for each coded field: the labels found in ``df`` (all of doca_preprocessed_single_event.csv, the answer
     space, as in the codebook). Participant sizes from small to large."""
 
     def labels(cols: list[str]) -> list[str]:
@@ -56,7 +73,7 @@ def target_model(df: pd.DataFrame) -> type[BaseModel]:
     # Every field is required: the model always writes it, null or [] when the article does not say.
     # Maximum lengths are the DOCA columns (smoname1-4, igrp1-3, act1-4, claim1-3); every event has a claim.
     class Target(BaseModel):
-        date: Date
+        event_date: Date
         location: Location
         organizations: list[str] = Field(max_length=4)
         initiating_groups: list[InitiatingGroup] = Field(max_length=3)
@@ -83,7 +100,7 @@ def row_to_target(row: pd.Series) -> dict:
     groups = [{"main": row[f"igrp{g}c1_libelle"], "secondary": _value(row, f"igrp{g}c2_libelle")}
               for g in range(1, 4) if pd.notna(row[f"igrp{g}c1_libelle"])]
     return {
-        "date": {part: None if pd.isna(row[part]) else int(row[part]) for part in ("year", "month", "day")},
+        "event_date": {part: None if pd.isna(row[part]) else int(row[part]) for part in ("year", "month", "day")},
         "location": {part: _value(row, part) for part in ("state", "city", "venue")},
         "organizations": _items(row, [f"smoname{i}" for i in range(1, 5)]),
         "initiating_groups": groups,
