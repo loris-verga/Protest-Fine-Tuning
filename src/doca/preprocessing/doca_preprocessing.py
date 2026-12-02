@@ -10,6 +10,7 @@ import pandas as pd
 
 from src.data_loading import PREPROCESSED_DIR
 from src.doca.preprocessing.match_original import load_original_doca, match_original
+from src.doca.target import PARTICES_LABELS
 
 ########################################
 # Original event
@@ -75,11 +76,19 @@ def patch_doca(df: pd.DataFrame) -> pd.DataFrame:
 # Single-event articles
 ########################################
 
-def single_event_articles(df: pd.DataFrame, text_col: str = "texte") -> pd.DataFrame:
-    """Keep articles coded as exactly one event (one row per article text)."""
+def drop_duplicate_events(df: pd.DataFrame) -> pd.DataFrame:
+    """Drop rows identical but for eventid (one event coded twice). Use early, before any normalization.
 
-    # Rows identical but for eventid are one event coded twice
-    df = df.drop_duplicates(df.columns.drop("eventid", errors="ignore"))
+    Normalizing can make two different events of one article identical (index 805/806 once fill_partices
+    has run), which this would then drop as one event coded twice.
+    """
+
+    return df.drop_duplicates(df.columns.drop("eventid", errors="ignore"))
+
+
+def single_event_articles(df: pd.DataFrame, text_col: str = "texte") -> pd.DataFrame:
+    """Keep articles coded as exactly one event (one row per article text). Use after drop_duplicate_events."""
+
     # keep=False flags every row whose text appears more than once.
     return df[~df.duplicated(text_col, keep=False)]
 
@@ -134,14 +143,14 @@ def add_publication_date(df: pd.DataFrame) -> pd.DataFrame:
 ########################################
 
 def add_normalized_where(df: pd.DataFrame, path: str | Path | None = None) -> pd.DataFrame:
-    """Add venue, city, state from the mapping written by ``normalize_where_LLM.py``."""
+    """Replace where by venue, city, state, from the mapping written by ``normalize_where_LLM.py``."""
 
     mapping = pd.read_csv(path or PREPROCESSED_DIR / "doca_where_normalized.csv",
                           dtype=str, keep_default_na=False, na_values=[""])
     missing = set(df["where"].dropna()) - set(mapping["where"])
     if missing:
         raise ValueError(f"{len(missing)} labels not normalized yet, run src/doca/preprocessing/normalize_where_LLM.py")
-    return df.join(mapping.set_index("where"), on="where")
+    return df.join(mapping.set_index("where"), on="where").drop(columns="where")
 
 
 ########################################
@@ -213,16 +222,20 @@ def _lists_to_columns(lists: pd.Series, like: pd.DataFrame) -> pd.DataFrame:
 ########################################
 
 def clean_acts(df: pd.DataFrame) -> pd.DataFrame:
-    """act1-4: "Missing activity" -> NaN, each activity once, activities moved to the left."""
+    """act1-4: "Missing activity" -> NaN, and an activity coded twice in one row kept once.
+
+    Activities are not moved to the left: the target is the set of filled cells, so a gap does not matter.
+    """
 
     cols = [f"act{i}_libelle" for i in range(1, 5)]
+    acts = df[cols]
     # Code 99, same meaning as an empty act1 in the original DOCA: no activity described beyond the form of the event.
-    missing = "Missing activity"
-    # dropna and dict.fromkeys remove the gaps and the duplicates (row 138), in order.
-    acts = df[cols].apply(lambda row: list(dict.fromkeys(a for a in row.dropna() if a != missing)), axis=1)
+    acts = acts.mask(acts == "Missing activity")
+    # The same activity twice in one row (row 138): keep the first one.
+    acts = acts.mask(acts.apply(pd.Series.duplicated, axis=1))
 
     df = df.copy()
-    df[cols] = _lists_to_columns(acts, df[cols])
+    df[cols] = acts
     return df
 
 
@@ -230,22 +243,12 @@ def clean_acts(df: pd.DataFrame) -> pd.DataFrame:
 # Participants (partices)
 ########################################
 
-# Labels of the partices codes 1-6, as written in provided_DOCA.csv.
-PARTICES_LABELS = [
-    "Small, few handful (1-9 people)",
-    "Group, committee (10-49 people)",
-    "Large, gathering (50-99 people)",
-    "Hundreds, mass, mob (100-999 people)",
-    "Thousands (1,000-9,999 people)",
-    "Tens of thousands (10,000 or more people)",
-]
-
 
 def fill_partices(df: pd.DataFrame) -> pd.DataFrame:
     """Fill partices_libelle with the category of the exact number of participants, taken from the original DOCA.
 
-    Use after single_event_articles: two events of one article can become identical rows once filled
-    (index 805/806: 300 landlords and "hundreds" of tenants), which it would then keep as one event.
+    Use after drop_duplicate_events: two events of one article can become identical rows once filled
+    (index 805/806: 300 landlords and "hundreds" of tenants), which it would then drop as one event coded twice.
     """
 
     # The coder writes the exact number (particex) or, only when the article is vague, a category (partices).
@@ -275,19 +278,4 @@ def fix_claim_labels(df: pd.DataFrame) -> pd.DataFrame:
     cols = [f"claim{i}_libelle" for i in range(1, 4)]
     df = df.copy()
     df[cols] = df[cols].replace(fixes)
-    return df
-
-
-########################################
-# Text
-########################################
-
-def remove_copyright_notice(df: pd.DataFrame) -> pd.DataFrame:
-    """Remove "Blocked due to copyright. See full page image or microfilm.", left where a photo was removed."""
-
-    # Three parts, as the OCR mixes them with the next column in 2 texts (index 182, 683); "Sec" is an OCR error.
-    # The + removes consecutive parts in one go, so they leave a single space.
-    notice = r"(?: *(?:Blocked due to copyright\.|Se[ce] full page image or|microfilm ?\.))+ *"
-    df = df.copy()
-    df["texte"] = df["texte"].str.replace(notice, " ", regex=True).str.strip()
     return df
