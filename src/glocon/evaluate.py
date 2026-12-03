@@ -36,7 +36,7 @@ def bio_to_fields(words, labels):
   starts a new one. 
   """
   fields = {field: [] for field in FIELDS}
-  current, current_field = None, None # words of the value being read, and its field
+  current, current_field = [], None # words of the value being read, and its field
   for word, label in zip(words, labels):
     tag, _, field = label.partition("-")
     if tag == "I" and field == current_field:
@@ -45,7 +45,7 @@ def bio_to_fields(words, labels):
       current, current_field = [word], field
       fields[field].append(current)
     else:
-      current, current_field = None, None
+      current, current_field = [], None
   return {field: [" ".join(value) for value in values] for field, values in fields.items()}
 
 
