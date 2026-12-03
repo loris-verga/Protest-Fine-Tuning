@@ -7,7 +7,6 @@ import matplotlib.pyplot as plt
 
 LOSS_HISTORY_FILE = "loss_history.json"
 PLOT_FILE = "loss_curves.png"
-DRY_RUN_BEST_EVAL_LOSS = 0.2409 # best validation loss of the 60-step dry run (reference point)
 
 def main(args):
   if len(args) < 1:
@@ -20,20 +19,15 @@ def main(args):
 
   # log_history mixes training entries ("loss", every step) and validation entries ("eval_loss", every eval_steps)
   train = [(h["step"], h["loss"]) for h in history if "loss" in h]
-  evals = [(h["step"], h["eval_loss"]) for h in history if "eval_loss" in h]
+  evals = [h for h in history if "eval_loss" in h]
 
-  # steps per epoch, read from the log instead of hardcoded (695 examples / batch of 8 ≈ 87)
-  steps_per_epoch = history[0]["step"] / history[0]["epoch"]
-
-  best_step, best_loss = min(evals, key=lambda e: e[1])
-  last_epoch = history[-1]["epoch"]
-  print(f"best eval_loss = {best_loss:.4f} at step {best_step} (epoch {best_step / steps_per_epoch:.2f})")
-  print(f"dry run reference: {DRY_RUN_BEST_EVAL_LOSS} at step 60")
-  print(f"training stopped at epoch {last_epoch:.2f}" + (" (early stopping)" if last_epoch < 3.99 else ""))
+  best = min(evals, key=lambda h: h["eval_loss"])
+  print(f"best eval_loss = {best['eval_loss']:.4f} at step {best['step']} (epoch {best['epoch']:.2f})")
+  print(f"training stopped at step {history[-1]['step']} (epoch {history[-1]['epoch']:.2f})")
 
   plt.plot(*zip(*train), label="training loss", alpha=0.5)
-  plt.plot(*zip(*evals), "o-", label="validation loss")
-  plt.axvline(best_step, linestyle="--", color="gray", label=f"best checkpoint (step {best_step})")
+  plt.plot([h["step"] for h in evals], [h["eval_loss"] for h in evals], "o-", label="validation loss")
+  plt.axvline(best["step"], linestyle="--", color="gray", label=f"best checkpoint (step {best['step']})")
   plt.xlabel("step")
   plt.ylabel("loss (answer tokens only)")
   plt.legend()

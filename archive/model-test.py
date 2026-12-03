@@ -3,29 +3,26 @@ Quick sanity check of the fine-tuned model: generate the answer for a few valida
 examples and check that each output is a valid JSON object with exactly the 4 expected keys.
 
 Usage (needs a GPU, e.g. on Kaggle):
-  python model-test.py <adapter_dir> <data_dir> [number_of_examples]
+  python src/glocon/model-test.py <adapter_dir> <data_dir> [number_of_examples]
 
-Kaggle example:
-  python model-test.py /kaggle/input/notebooks/mnlrcaa/fine-tuning-qwen/qwen_glocon_lora /kaggle/input/datasets/mnlrcaa/glocon-chatml 5
+Example:
+  python src/glocon/model-test.py qwen_glocon_lora data/preprocessed 5
 """
 
+from unsloth import FastLanguageModel # imported first: Unsloth patches transformers when it is imported
 import json
 import os
 import sys
 
-from unsloth import FastLanguageModel
+from prompt import FIELDS, answer, to_example # src/glocon/prompt.py, next to this script
 
-# ADAPTER = "/kaggle/input/notebooks/mnlrcaa/fine-tuning-qwen/qwen_glocon_lora"
-# VAL = "/kaggle/input/datasets/mnlrcaa/glocon-chatml/glocon_chat_validation.jsonl"
-
-VALIDATION_FILE = "glocon_chat_validation.jsonl" # file name inside the data directory (output of src/build_chatML.py)
+VALIDATION_FILE = "glocon_validation.jsonl" # cleaned validation split, inside the data directory (data/preprocessed)
 DEFAULT_NUMBER_OF_EXAMPLES = 5
-KEYS = {"etime", "place", "organizer", "participant"}
 
 def main(args):
   if len(args) < 2:
     print("Please provide the adapter directory and the data directory as arguments "
-          "(e.g. qwen_glocon_lora data/chatml), optionally followed by the number of examples.")
+          "(e.g. qwen_glocon_lora data/preprocessed), optionally followed by the number of examples.")
     sys.exit(1)
   ADAPTER_DIR = args[0]
   DATA_DIR = args[1]
@@ -40,7 +37,7 @@ def main(args):
 
   valid = 0
   for r in rows:
-    prompt = r["messages"][:2] # system + user only: the model must write the answer
+    prompt = to_example(r)["prompt"] # system + user only: the model must write the answer
     inputs = tokenizer.apply_chat_template(prompt, add_generation_prompt=True,
                                            return_tensors="pt", return_dict=True).to("cuda")
     out = model.generate(**inputs, max_new_tokens=256, do_sample=False) # greedy = deterministic
@@ -49,11 +46,11 @@ def main(args):
 
     try:
       parsed = json.loads(pred)
-      ok = isinstance(parsed, dict) and set(parsed) == KEYS # a JSON object with exactly the 4 keys
+      ok = isinstance(parsed, dict) and set(parsed) == set(FIELDS) # a JSON object with exactly the 4 keys
     except json.JSONDecodeError:
       ok = False
     valid += ok
-    print(f"row {r['row']} | valid: {ok}\n  PRED: {pred}\n  GOLD: {r['messages'][2]['content']}\n")
+    print(f"row {r['row']} | valid: {ok}\n  PRED: {pred}\n  GOLD: {json.dumps(answer(r), ensure_ascii=False)}\n")
 
   print(f"{valid}/{len(rows)} valid JSON outputs")
 
