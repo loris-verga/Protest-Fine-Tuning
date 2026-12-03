@@ -3,6 +3,12 @@ __pycache__/
 .venv/
 .ipynb_checkpoints/
 .env
-archive/
+# local_archive/ stays on this computer (DoCA originals, old AI plan); archive/ is in the repo
+local_archive/
 runs/
 .vscode/*
+
+# Overleaf clone of the report (its own git repository)
+docs/report/overleaf/
+
+TODO.md
