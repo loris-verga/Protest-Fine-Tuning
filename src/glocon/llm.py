@@ -36,7 +36,7 @@ EPOCHS = 3
 MAX_LENGTH = 2048 # tokens of prompt + answer; the longest training example is checked below
 MAX_NEW_TOKENS = 512 # the longest gold answer has about 250 tokens
 GENERATION_BATCH = 16
-TEMPLATE_KWARGS = {"enable_thinking": False} # Qwen3.5/3.6: no thinking; ignored by Qwen2.5's template
+TEMPLATE_KWARGS = {"enable_thinking": False} # no thinking; 
 
 
 def read_rows(split):
