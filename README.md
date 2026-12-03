@@ -1,45 +1,66 @@
 # Protest-Fine-Tuning
 
+This repository contains the code for the Protest-Fine-Tuning project, which was developed as part of the EPFL Machine Learning course.
+The goal of our project is to create models capable of extracting accurate information from newspaper articles about protests for the purpose of research on social movements.
+
+In the first part, we fine-tune two models on GLOCON, a BERT-based model (XLM-R) and an LLM (Qwen), and compare their performance. GLOCON (Global Contentious Politics) is a set of news texts about protests, mostly in English, where the time, place, organizers and participants of each event are annotated.
+
+In the second part, we fine-tune an LLM on DoCA, on CCC and on both, and test whether training on both datasets generalizes better than training on only one. DoCA (Dynamics of Collective Action) covers protests reported in the New York Times from 1960 to 1995, and CCC (Crowd Counting Consortium) covers protests in the United States since 2017.
+
+The report is available here: _. 
+
+## Part 1 (GLOCON)
+
+1. **Data.** The splits are in `data/preprocessed/`. To rebuild them, run `GLOCON_data_preprocessing.ipynb`, then `GLOCON_BIO.ipynb`.
+2. **XLM-R**: 
+   ```
+   uv run python src/glocon/bert.py xlm-roberta-large 2e-5 1 --test
+   ```
+3. **Fine-tuned LLM**: 
+   ```
+   uv run python src/glocon/llm.py Qwen/Qwen3.6-27B 8e-4 1 --test
+   ```
+4. **LLM without fine-tuning** : 
+   ```
+   uv run python src/glocon/zeroshot.py Qwen/Qwen3.6-27B
+   ```
+
+Each run writes its answers and scores to `runs/glocon/`. The learning rates were chosen with runs without `--test`. The confidence intervals of the report come from `bootstrap` in `src/glocon/evaluate.py`.
+
 ## Project structure
 
 ```
 ├── data
-│   ├── original                          <- Datasets as given: DOCA (provided and original Stanford), CCC, GLOCON
-│   ├── preprocessed                      <- DOCA after preprocessing: LLM-normalized locations and organizations, final CSV
-│   └── finetune                          <- Train/test split saved by doca_training.ipynb, read on the GPU machine
+│   ├── original                     <- Datasets(DoCA, CCC, GLOCON)
+│   ├── preprocessed                 <- Cleaned datasets and GLOCON splits
+│   └── finetune                     <- DoCA train/test split
 │
-├── articles                              <- Reference papers (protest event extraction with ChatGPT, GLOCON manual)
-│
-├── docs
-│   └── report                            <- Material for the report (DOCA coding errors, preprocessing section)
+├── docs                             <- Report
 │
 ├── src
-│   ├── data_loading.py                   <- Data paths and loaders of the datasets (DOCA, CCC, GLOCON)
+│   ├── data_loading.py              <- Loads the datasets
 │   ├── doca
-│   │   ├── preprocessing
-│   │   │   ├── doca_preprocessing.py     <- Functions of the DOCA preprocessing (used by doca_data_preprocessing.ipynb)
-│   │   │   ├── match_original.py         <- Matches the provided DOCA to the original one, to get back dropped columns
-│   │   │   ├── normalize_where_LLM.py    <- Normalizes event locations into state / city / venue with Claude
-│   │   │   └── normalize_smonames_LLM.py <- Normalizes organization names with Claude
-│   │   │
-│   │   ├── split.py                      <- Train/test split and cross-validation folds, saved split loaded on the GPU machine
-│   │   ├── target.py                     <- Target JSON of an article and its schema (closed lists of labels)
-│   │   ├── prompt.py                     <- Prompt sent to the model (system and user messages) and its chat template
-│   │   ├── train.py                      <- LoRA / QLoRA fine-tuning with TRL
-│   │   ├── predict.py                    <- Generation with vLLM, forced to the target schema, then scoring
-│   │   └── evaluate.py                   <- Scores of the predictions, field by field
+│   │   ├── preprocessing            <- DoCA cleaning, places and organizations normalized with an LLM
+│   │   ├── split.py                 <- Train/test split
+│   │   ├── target.py                <- Target JSON of an article
+│   │   ├── prompt.py                <- Prompt of the model
+│   │   ├── train.py                 <- LoRA fine-tuning
+│   │   ├── predict.py               <- Answers of the model, then scores
+│   │   └── evaluate.py              <- Scores, field by field
 │   └── glocon
-│       ├── prompt.py                     <- Prompt of the extraction task: one cleaned row to a prompt and its JSON answer
-│       ├── bert.py                       <- Fine-tuning of an encoder (mBERT, XLM-R, mmBERT) on the BIO chunks, and its scores
-│       ├── llm.py                        <- LoRA fine-tuning of a chat LLM (Qwen2.5, Qwen3.5, Qwen3.6) without Unsloth, same protocol
-│       └── evaluate.py                   <- Scores of BERT (BIO labels) and LLM (JSON) predictions, field by field, same metric
+│       ├── prompt.py                <- Prompt and JSON answer of a text
+│       ├── bert.py                  <- Fine-tuning of an encoder (XLM-R) on BIO labels
+│       ├── llm.py                   <- LoRA fine-tuning of an LLM
+│       ├── zeroshot.py              <- LLM without fine-tuning
+│       └── evaluate.py              <- Scores and bootstrap, the same for BERT and the LLM
 │
-├── runs                                  <- Adapters and predictions written by train.py and predict.py (not in git)
+├── archive                          <- Old scripts and notebooks
+├── runs                             <- Answers, scores and adapters of the runs
 │
-├── demo_dataset_loading.ipynb            <- Loads and shows the three datasets
-├── doca_data_preprocessing.ipynb         <- DOCA preprocessing, produces doca_preprocessed_single_event.csv
-├── doca_training.ipynb                   <- Steps to fine-tuning: split, target, prompt, saved split
-├── pyproject.toml, uv.lock               <- Python dependencies (managed with uv)
-├── setup.sh, setup.ps1                   <- Create the Python environment with uv (Linux/macOS, Windows)
-└── README.md
+├── GLOCON_data_preprocessing.ipynb  <- GLOCON cleaning and split
+├── GLOCON_BIO.ipynb                 <- BIO labels of GLOCON for the encoder
+├── doca_data_preprocessing.ipynb    <- DoCA preprocessing
+├── doca_training.ipynb              <- DoCA split, target and prompt
+├── pyproject.toml, uv.lock          <- Python dependencies (uv)
+└── setup.sh, setup.ps1              <- Create the Python environment
 ```
