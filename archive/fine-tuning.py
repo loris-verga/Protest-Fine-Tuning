@@ -1,27 +1,37 @@
-from transformers import EarlyStoppingCallback
-from unsloth import FastLanguageModel
-from unsloth.chat_templates import train_on_responses_only
-import torch
+from unsloth import FastLanguageModel # imported first: Unsloth patches transformers and TRL when it is imported
 import json
-# Transformers Reinforcement Learning
-from trl.trainer.sft_trainer import SFTTrainer
-from trl.trainer.sft_config import SFTConfig
-from datasets import load_dataset
 import os
 import sys
 
+import torch
+from datasets import load_dataset
+from transformers import EarlyStoppingCallback
+from trl import SFTConfig, SFTTrainer
+
+from prompt import to_example # src/glocon/prompt.py, next to this script
+
 SEED = 3407
 
-# file names inside the data directory (output of src/build_chatML.py)
-TRAIN_FILE = "glocon_chat_train.jsonl"
-VALIDATION_FILE = "glocon_chat_validation.jsonl"
+# file names inside the data directory: the cleaned splits (data/preprocessed)
+TRAIN_FILE = "glocon_train.jsonl"
+VALIDATION_FILE = "glocon_validation.jsonl"
 # output file with the training/validation losses (for the report's learning curves)
 LOSS_HISTORY_FILE = "loss_history.json"
+
+
+def load_split(path):
+  """
+  Cleaned split (one row per text) -> dataset of prompt-completion examples.
+  """
+  # split="train" is just the default name load_dataset gives to a single file, not "training data"
+  rows = load_dataset("json", data_files=path, split="train")
+  return rows.map(to_example, remove_columns=rows.column_names) # keep only "prompt" and "completion"
+
 
 def main(args):
 
   if len(args) < 1:
-    print("Please provide the path to the data directory as an argument (e.g. data/chatml).")
+    print("Please provide the path to the data directory as an argument (e.g. data/preprocessed).")
     sys.exit(1)
   DATA_DIR = args[0]
 
@@ -35,29 +45,30 @@ def main(args):
 
   model = FastLanguageModel.get_peft_model(
     model,
-    r = 16, # adapator size/rank; the bigger it is, the more parameters are trained => faster training but more memory usage
+    r = 16, # adapter rank: a bigger rank trains more parameters (more capacity, but more memory)
     target_modules = ["q_proj", "k_proj", "v_proj", "o_proj",
                       "gate_proj", "up_proj", "down_proj"],
     lora_alpha = 16,
     lora_dropout = 0,
     bias = "none",
     use_gradient_checkpointing = "unsloth",
-    random_state = 3407,
+    random_state = SEED,
   )
 
-  # split="train" is just the default name load_dataset gives to a single file, not "training data"
-  train_set = load_dataset("json", data_files=os.path.join(DATA_DIR, TRAIN_FILE), split="train")
-  validation_set = load_dataset("json", data_files=os.path.join(DATA_DIR, VALIDATION_FILE), split="train")
+  train_set = load_split(os.path.join(DATA_DIR, TRAIN_FILE))
+  validation_set = load_split(os.path.join(DATA_DIR, VALIDATION_FILE))
 
-  # no dataset_text_field: the trainer finds the "messages" column and applies Qwen's chat template itself
+  # prompt-completion format: the trainer applies Qwen's chat template itself, and computes the loss on the
+  # completion (the JSON answer) only; the system prompt and the news text are masked (label -100)
   trainer = SFTTrainer(
     model = model, # Qwen + LoRA adapters (only the adapters are trained)
     processing_class = tokenizer, # tokenizer used to apply the chat template and tokenize
-    train_dataset = train_set, # conversations the model learns from
-    eval_dataset = validation_set, # conversations used only to measure the validation loss
+    train_dataset = train_set, # examples the model learns from
+    eval_dataset = validation_set, # examples used only to measure the validation loss
     callbacks = [EarlyStoppingCallback(early_stopping_patience = 3)],
     args = SFTConfig( # TrainingArguments + SFT-specific options
       max_length = max_seq_length, # longer examples are truncated
+      completion_only_loss = True, # loss on the answer only (TRL's default for prompt-completion data, written out to be explicit)
       dataset_num_proc = 2, # number of CPU processes used to tokenize the dataset
       per_device_train_batch_size = 2, # examples per GPU per forward pass; reduce if VRAM error
       per_device_eval_batch_size = 2, # same, for the validation pass
@@ -76,23 +87,14 @@ def main(args):
       output_dir = "outputs", # where checkpoints and logs are written
       save_strategy="steps", # save a checkpoint every `save_steps` steps
       save_steps=20,
-      save_total_limit=2, # keep only the 2 most recent checkpoints
+      save_total_limit=2, # keep only the 2 most recent checkpoints (the best one is always kept too)
       load_best_model_at_end=True, # load the best checkpoint at the end of training (best = lowest validation loss)
       metric_for_best_model="eval_loss", # the metric used to determine the best checkpoint
       greater_is_better=False, # lower validation loss is better
     ),
   )
 
-
-  # answer-only training: the loss is computed only on the assistant's JSON answer,
-  # the system prompt and the news text are masked (label -100) => applied to train AND validation sets
-  trainer = train_on_responses_only(
-    trainer,
-    instruction_part = "<|im_start|>user\n", # Qwen ChatML marker where the (masked) user turn starts
-    response_part = "<|im_start|>assistant\n", # Qwen ChatML marker where the (trained) answer starts
-  )
-
-  trainer_stats = trainer.train()
+  trainer.train()
 
   # save fine-tuned model
   model.save_pretrained("qwen_glocon_lora")
