@@ -52,6 +52,10 @@ DOCA_FIXES = {
 DOCA_DROPS = {
     # Nissan ad (eventid 9001049): act1-4 left empty, although the coder's own `what` says LETTER WRITING CAMPAIGN.
     754: "THE MEDIA BUSINESS Groups Protest Nissan Ad",
+    # Organizations coded from another event, never named in the article (error already in the original DOCA).
+    82: "Port Tobacco Journal Maryland Betting Parlor",
+    177: "Plan for Razing On Ellis Island Prompts Protest",
+    799: "In Queens, 300 Denounce Plan For 24 Shelters",
 }
 
 
