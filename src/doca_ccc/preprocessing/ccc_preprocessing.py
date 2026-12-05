@@ -2,8 +2,6 @@
 Preprocessing of CCC.csv, used in ccc_data_preprocessing.ipynb. CCC.csv itself is never modified.
 """
 
-from __future__ import annotations
-
 import pandas as pd
 
 # Labels of size_cat 1-4. From 100 people on, the ranges and labels are those of DOCA (partices_libelle).

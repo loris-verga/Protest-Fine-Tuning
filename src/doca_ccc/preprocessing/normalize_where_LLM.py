@@ -2,11 +2,9 @@
 Normalize DOCA ``where`` labels into venue / city / state with Claude.
 
 Only the coded label is sent (no article), so the mapping stays faithful to the coders.
-Run from the repo root:  uv run python -m src.doca.preprocessing.normalize_where_LLM
+Run from the repo root:  uv run python -m src.doca_ccc.preprocessing.normalize_where_LLM
 Needs ANTHROPIC_API_KEY. Results are appended to OUT_PATH, so a rerun only does the missing labels.
 """
-
-from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor
 
@@ -15,7 +13,7 @@ import pandas as pd
 from pydantic import BaseModel
 
 from src.data_loading import PREPROCESSED_DIR, load_doca
-from src.doca.target import State
+from src.doca_ccc.doca_target import State
 
 OUT_PATH = PREPROCESSED_DIR / "doca_where_normalized.csv"
 MODEL = "claude-opus-5-5"

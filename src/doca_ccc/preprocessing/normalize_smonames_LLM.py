@@ -4,12 +4,10 @@ Normalize DOCA organization names (smoname1-4) with Claude, in two passes.
 Pass 1: all distinct names in one call -> the set of unique organizations (CANON_PATH).
 Pass 2: each name -> one member of that set (OUT_PATH).
 Only the coded names are sent (no article), so the mapping stays faithful to the coders.
-Run from the repo root:  uv run python -m src.doca.preprocessing.normalize_smonames_LLM
+Run from the repo root:  uv run python -m src.doca_ccc.preprocessing.normalize_smonames_LLM
 Needs ANTHROPIC_API_KEY. Delete CANON_PATH to redo pass 1; a rerun of pass 2 only does the missing names.
 Both CSVs were then fixed by hand for a few names (see docs/report/doca_coding_errors.md).
 """
-
-from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor
 
@@ -19,7 +17,7 @@ from anthropic.types.beta import BetaTextBlockParam
 from pydantic import BaseModel
 
 from src.data_loading import PREPROCESSED_DIR, load_doca
-from src.doca.preprocessing.doca_preprocessing import clean_smonames
+from src.doca_ccc.preprocessing.doca_preprocessing import clean_smonames
 
 CANON_PATH = PREPROCESSED_DIR / "doca_smo_canonical.csv"
 OUT_PATH = PREPROCESSED_DIR / "doca_smo_normalized.csv"

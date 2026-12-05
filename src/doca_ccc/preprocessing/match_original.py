@@ -9,8 +9,6 @@ Checked once: also scoring the agreement of smoname1-4, partices, police1 and th
 the act labels of every row it matched without a tie are the labels of its act codes (act labels are not used to match).
 """
 
-from __future__ import annotations
-
 import re
 from difflib import SequenceMatcher
 from pathlib import Path

@@ -2,15 +2,13 @@
 Helper functions to preprocess the DOCA dataframe
 """
 
-from __future__ import annotations
-
 from pathlib import Path
 
 import pandas as pd
 
 from src.data_loading import PREPROCESSED_DIR
-from src.doca.preprocessing.match_original import load_original_doca, match_original
-from src.doca.target import PARTICES_LABELS
+from src.doca_ccc.preprocessing.match_original import load_original_doca, match_original
+from src.doca_ccc.doca_target import PARTICES_LABELS
 
 ########################################
 # Original event
@@ -153,7 +151,7 @@ def add_normalized_where(df: pd.DataFrame, path: str | Path | None = None) -> pd
                           dtype=str, keep_default_na=False, na_values=[""])
     missing = set(df["where"].dropna()) - set(mapping["where"])
     if missing:
-        raise ValueError(f"{len(missing)} labels not normalized yet, run src/doca/preprocessing/normalize_where_LLM.py")
+        raise ValueError(f"{len(missing)} labels not normalized yet, run src/doca_ccc/preprocessing/normalize_where_LLM.py")
     return df.join(mapping.set_index("where"), on="where").drop(columns="where")
 
 
@@ -197,7 +195,7 @@ def add_normalized_smonames(df: pd.DataFrame, path: str | Path | None = None) ->
     mapping = mapping.groupby("smoname")["canonical"].agg(list)
     missing = set(df[cols].stack().dropna()) - set(mapping.index)
     if missing:
-        raise ValueError(f"{len(missing)} names not normalized yet, run src/doca/preprocessing/normalize_smonames_LLM.py")
+        raise ValueError(f"{len(missing)} names not normalized yet, run src/doca_ccc/preprocessing/normalize_smonames_LLM.py")
 
     def normalize_row(names: pd.Series) -> list[str]:
         out = [org for name in names.dropna() for org in mapping[name]]
