@@ -3,7 +3,7 @@ Computes the test numbers of Part 1 in the report from the saved answers in runs
 the results table, the validation and test F1 of the three LLMs, the bootstrap intervals, and the number of
 predicted values that are not in their text (ethics section).
 
-Usage, from the repo root (no GPU needed):
+Usage, from the repo root :
   python src/glocon/report_numbers.py
 """
 
