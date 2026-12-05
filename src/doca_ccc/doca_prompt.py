@@ -1,9 +1,7 @@
 """
-Prompt of the model for one DOCA article, as chat messages (system, user, and the target as assistant for fine-tuning).
-The same prompt is used for fine-tuning, for the fine-tuned model and for the zero-shot baseline.
+Prompt of the model for one DOCA article
 
-Example: the prompt sent for one article (eventid 9111057, train set). Cut here: INSTRUCTIONS (given
-in full below), the closed lists (3 labels each) and the article (its first paragraph of 7); long lines are wrapped.
+Example: the prompt sent for one article
 
 system:
     You code protest events from New York Times articles (1960-1995) for the Dynamics of Collective Action dataset.
@@ -49,13 +47,7 @@ user:
     </article>
 """
 
-from __future__ import annotations
-
-import json
-
 import pandas as pd
-
-from src.doca.target import row_to_target
 
 # Field definitions follow the DOCA coding conventions (see docs/report/doca_preprocessing_claude.tex).
 INSTRUCTIONS = """You code protest events from New York Times articles (1960-1995) for the Dynamics of Collective Action dataset.
@@ -72,7 +64,7 @@ For initiating_groups, activities, claims and participants, use only the labels 
 
 
 def system_prompt(lists: dict[str, list[str]]) -> str:
-    """Instructions followed by the closed lists (target.closed_lists)."""
+    """Instructions followed by the closed lists (doca_target.closed_lists)."""
 
     sections = [f"{field}:\n" + "\n".join(f"- {label}" for label in labels) for field, labels in lists.items()]
     return "\n\n".join([INSTRUCTIONS, *sections])
@@ -84,17 +76,10 @@ def user_prompt(row: pd.Series) -> str:
     return f"Publication date: {row['publication_date']}\n\n<article>\n{row['texte']}\n</article>"
 
 
-def chat_messages(row: pd.Series, system: str, with_target: bool = True) -> list[dict]:
-    """Messages for one article; with_target adds the target JSON as the assistant answer (fine-tuning)."""
+def build_prompt(tokenizer, system: str, user: str) -> str:
+    """Chat prompt in the model's template, ending where the answer starts: the same text for training and generation.
+    Used for both datasets."""
 
-    messages = [{"role": "system", "content": system}, {"role": "user", "content": user_prompt(row)}]
-    if with_target:
-        messages.append({"role": "assistant", "content": json.dumps(row_to_target(row), ensure_ascii=False)})
-    return messages
-
-
-def build_prompt(tokenizer, messages: list[dict]) -> str:
-    """Chat prompt in the model's template, ending where the answer starts: the same text for training and generation."""
-
+    messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
     # enable_thinking=False: Qwen3 models answer without a reasoning block; other templates ignore it.
     return tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True, enable_thinking=False)
