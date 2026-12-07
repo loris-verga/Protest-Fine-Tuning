@@ -9,9 +9,32 @@ In the second part, we fine-tune an LLM on DoCA, on CCC and on both. We test how
 
 The report is available here: _. 
 
+## Installation
+
+1. **Environment.** `setup.sh` installs the exact versions of `uv.lock` in `.venv` with `uv sync`:
+   ```
+   bash setup.sh
+   ```
+2. **GPU.** Training needs one GPU: an A100 40 GB for Qwen3.5-9B (Part 2) and an A100 80 GB for Qwen3.6-27B (Part 1).
+3. **vLLM.** The predictions of Part 2 use vLLM, which is installed in a separate environment:
+   ```
+   uv venv ~/.venvs/vllm --python 3.13
+   VIRTUAL_ENV=~/.venvs/vllm uv pip install vllm==0.33.0 pandas
+   ```
+
+## Data
+
+The data is not in this repository, because the terms of use of the three datasets do not allow us to publish it. 
+
+1. **DoCA.** `provided_DOCA.csv` is a subset of DoCA with the text of the New York Times articles. `downloaded_DOCA.csv` is the full DoCA dataset (Dynamics of Collective Action, United States, 1960-1995). It is available from ICPSR (10.3886/ICPSR39728.v1).
+2. **CCC.** `CCC.csv` holds 600 events from 2021 to 2024 with the text of their source articles. The coded events are public on Harvard Dataverse (DOI 10.7910/DVN/9MMYDI)
+3. **GLOCON.** `GLOCON.csv` comes from the GLOCON gold standard corpus. (https://github.com/emerging-welfare/case-2021-shared-task).
+
+The four files needs to be placed in `data/original/`. 
+
 ## Part 1 (GLOCON)
 
-1. **Data.** The splits are in `data/preprocessed/`. To rebuild them, run `glocon_data_preprocessing.ipynb`, then `glocon_bio.ipynb`.
+1. **Data.** To build the splits in `data/preprocessed/`, run `glocon_data_preprocessing.ipynb`, then `glocon_bio.ipynb`.
 2. **XLM-R**: 
    ```
    uv run python src/glocon/bert.py xlm-roberta-large 2e-5 1 --test
@@ -29,7 +52,7 @@ Each run writes its answers and scores to `runs/glocon/`. The learning rates wer
 
 ## Part 2 (DoCA and CCC)
 
-1. **Data.** The preprocessed files are in `data/preprocessed/` and the splits in `data/finetune/`. To rebuild them, run `doca_data_preprocessing.ipynb` and `ccc_data_preprocessing.ipynb`.
+1. **Data.** To build the preprocessed files in `data/preprocessed/` and the splits in `data/finetune/`, run `doca_data_preprocessing.ipynb` and `ccc_data_preprocessing.ipynb`.
 2. **Number of epochs**, chosen on the validation loss of fold 0, for each training set:
    ```
    uv run python -m src.doca_ccc.train --model MODEL --data DATA --fold 0
