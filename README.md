@@ -7,7 +7,7 @@ In the first part, we fine-tune two models on GLOCON, a BERT-based model (XLM-R)
 
 In the second part, we fine-tune an LLM on DoCA, on CCC and on both. We test how well a model trained on one dataset does on the other, and whether a model trained on both does better on each dataset than a model trained on that dataset alone. DoCA (Dynamics of Collective Action) covers protests reported in the New York Times from 1960 to 1995, and CCC (Crowd Counting Consortium) covers protests in the United States since 2017.
 
-The report is available here: _. 
+The report is available here: [docs/report.pdf](docs/report.pdf). 
 
 ## Installation
 
