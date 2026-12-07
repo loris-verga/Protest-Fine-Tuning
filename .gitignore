@@ -12,3 +12,6 @@ runs/
 docs/report/overleaf/
 
 TODO.md
+
+data/*/*
+!data/*/.gitkeep
