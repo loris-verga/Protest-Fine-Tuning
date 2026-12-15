@@ -5,17 +5,19 @@ The epoch and the learning rate are chosen on the validation F1 of evaluate.py, 
 learning rate.
 
 Usage, from the repo root:
-  python src/glocon/llm.py <model_name> <learning_rate> <seed> [--test]
+  python src/glocon/llm.py <model_name> <learning_rate> <seed> [--test] [--fraction F]
 
 Example:
   python src/glocon/llm.py Qwen/Qwen3.5-9B 1e-4 42
 
 After each epoch, the model answers the validation texts and its F1 is computed. The adapter of the best epoch is
-kept. With --test, the best adapter then answers the test texts. 
+kept. With --test, the best adapter then answers the test texts. With --fraction F (learning curve), the model is
+trained on a random share F of the training texts, drawn with the seed.
 """
 
 import json
 import os
+import random
 import shutil
 import sys
 import time
@@ -103,7 +105,9 @@ def main(args):
     sys.exit(1)
   model_name, learning_rate, seed = args[0], float(args[1]), int(args[2])
   run_test = "--test" in args
-  out_dir = os.path.join(RUNS_DIR, f"{model_name.split('/')[-1]}_lr{args[1]}_seed{seed}")
+  fraction = float(args[args.index("--fraction") + 1]) if "--fraction" in args else 1.0
+  out_dir = os.path.join(RUNS_DIR, f"{model_name.split('/')[-1]}_lr{args[1]}_seed{seed}"
+                         + (f"_frac{fraction:g}" if fraction < 1 else ""))
   best_dir = os.path.join(out_dir, "best_adapter")
   os.makedirs(out_dir, exist_ok=True)
   start_time = time.time()
@@ -115,7 +119,10 @@ def main(args):
 
   # prompt-completion examples; TRL applies the chat template (with TEMPLATE_KWARGS) and computes the loss on the
   # completion (the JSON answer) only
-  train_examples = [{**to_example(r), "chat_template_kwargs": TEMPLATE_KWARGS} for r in read_rows("train")]
+  train_rows = read_rows("train")
+  if fraction < 1:
+    train_rows = random.Random(seed).sample(train_rows, round(fraction * len(train_rows)))
+  train_examples = [{**to_example(r), "chat_template_kwargs": TEMPLATE_KWARGS} for r in train_rows]
   longest = max(len(tokenizer.apply_chat_template(e["prompt"] + e["completion"], tokenize=True,
                                                   **TEMPLATE_KWARGS)["input_ids"]) for e in train_examples)
   if longest > MAX_LENGTH:
@@ -172,7 +179,8 @@ def main(args):
   shutil.rmtree(config.output_dir, ignore_errors=True)
 
   best = max(epochs, key=lambda e: e["validation_f1"])
-  result = {"model": model_name, "lr": learning_rate, "seed": seed, "best_epoch": best["epoch"], "epochs": epochs}
+  result = {"model": model_name, "lr": learning_rate, "seed": seed, "fraction": fraction, "n_train": len(train_examples),
+            "best_epoch": best["epoch"], "epochs": epochs}
   validation_answers = {}
   with open(os.path.join(out_dir, "validation_answers.jsonl"), encoding="utf-8") as f:
     for line in f:

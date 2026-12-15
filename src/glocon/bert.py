@@ -3,7 +3,7 @@ Fine-tunes an encoder (BERT-like model) to label the words of the GLOCON BIO chu
 put back together, and the predictions are scored with evaluate.py, the same metric as for the LLM.
 
 Usage, from the repo root:
-  python src/glocon/bert.py <model_name> <learning_rate> <seed> [--test]
+  python src/glocon/bert.py <model_name> <learning_rate> <seed> [--test] [--fraction F]
 
 Example:
   python src/glocon/bert.py xlm-roberta-large 2e-5 42
@@ -11,10 +11,13 @@ Example:
 Trains on glocon_bio_train and keeps the epoch with the best validation F1. Writes the validation predictions and
 scores to runs/glocon/<model>_lr<lr>_seed<seed>/, and one summary line to runs/glocon/bert_results.jsonl.
 With --test, it also predicts and scores the test chunks. Use it only for the configuration chosen on validation.
+With --fraction F (learning curve), it trains on the chunks of a random share F of the training texts, drawn with
+the seed as in llm.py, so that both models see the same texts.
 """
 
 import json
 import os
+import random
 import shutil
 import sys
 
@@ -50,7 +53,9 @@ def main(args):
     sys.exit(1)
   model_name, learning_rate, seed = args[0], float(args[1]), int(args[2])
   splits = ["validation", "test"] if "--test" in args else ["validation"]
-  out_dir = os.path.join(RUNS_DIR, f"{model_name.split('/')[-1]}_lr{args[1]}_seed{seed}")
+  fraction = float(args[args.index("--fraction") + 1]) if "--fraction" in args else 1.0
+  out_dir = os.path.join(RUNS_DIR, f"{model_name.split('/')[-1]}_lr{args[1]}_seed{seed}"
+                         + (f"_frac{fraction:g}" if fraction < 1 else ""))
   os.makedirs(out_dir, exist_ok=True)
   set_seed(seed)
 
@@ -58,6 +63,11 @@ def main(args):
   sets = {name: pd.read_json(f"{DATA_DIR}/glocon_bio_{name}.jsonl", lines=True)
           for name in ["train", "validation", "test"]}
   gold = {name: gold_fields(f"{DATA_DIR}/glocon_{name}.jsonl") for name in ["validation", "test"]}
+  # same texts as llm.py: same seed, same list of training texts
+  texts = pd.read_json(f"{DATA_DIR}/glocon_train.jsonl", lines=True)["row"].tolist()
+  if fraction < 1:
+    texts = random.Random(seed).sample(texts, round(fraction * len(texts)))
+    sets["train"] = sets["train"][sets["train"]["row"].isin(texts)]
 
   # one chunk -> its tokens, and the label of each word on its first sub-word (-100 elsewhere: not scored)
   def tokenize_and_align(words, labels):
@@ -113,7 +123,8 @@ def main(args):
   with open(os.path.join(out_dir, "log_history.json"), "w") as f:
     json.dump(trainer.state.log_history, f, indent=2)
   best_epoch = max(history, key=lambda h: h["eval_f1"])["epoch"]
-  result = {"model": model_name, "lr": learning_rate, "seed": seed, "best_epoch": best_epoch}
+  result = {"model": model_name, "lr": learning_rate, "seed": seed, "fraction": fraction, "n_train": len(texts),
+            "best_epoch": best_epoch}
 
   for name in splits:
     prediction = trainer.predict(datasets[name])

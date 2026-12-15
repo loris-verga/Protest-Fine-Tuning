@@ -7,13 +7,16 @@ GPU only, chat (instruct) models. Run from the repo root:
   python -m src.doca_ccc.train --model Qwen/Qwen3.5-9B --data both --fold 0                      # train on folds 1-4, validation loss on fold 0
   python -m src.doca_ccc.train --model Qwen/Qwen3.5-9B --data both --fold all --epochs 2 --seed 1   # final model, all train rows
   python -m src.doca_ccc.train --model Qwen/Qwen3.5-9B --data doca --fold all --epochs 0.05     # smoke test, a few updates
+  python -m src.doca_ccc.train --model Qwen/Qwen3.5-9B --data doca --fold all --epochs 2 --seed 1 --fraction 0.3   # learning curve
   
 With --data both and --fold 0, the validation examples are fold 0 of DOCA and fold 0 of CCC together.
-The adapter is saved in runs/<model>-<data>-fold<fold>-seed<seed>/ 
+With --fraction F (learning curve), the model trains on a random share F of the training examples, drawn with the seed.
+The adapter is saved in runs/<model>-<data>-fold<fold>-seed<seed>/ (with -frac<F> for --fraction)
 """
 
 import argparse
 import json
+import random
 from pathlib import Path
 
 from src.doca_ccc import ccc_prompt, ccc_target, doca_prompt, doca_target
@@ -56,15 +59,20 @@ def main() -> None:
     parser.add_argument("--fold", default="all", help="validation fold (0-4), or 'all' to train on every train row")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--epochs", type=float, default=3)
+    parser.add_argument("--fraction", type=float, default=1.0, help="share of the training examples (learning curve)")
     parser.add_argument("--dry-run", action="store_true", help="build the examples, print their lengths and stop (no GPU)")
     args = parser.parse_args()
-    out = Path(f"runs/{args.model.split('/')[-1]}-{args.data}-fold{args.fold}-seed{args.seed}")
+    out = Path(f"runs/{args.model.split('/')[-1]}-{args.data}-fold{args.fold}-seed{args.seed}"
+               + (f"-frac{args.fraction:g}" if args.fraction < 1 else ""))
 
     # Prompt and completion: TRL computes the loss on the completion only, and appends the end-of-turn token.
     from transformers import AutoTokenizer
 
     tokenizer = AutoTokenizer.from_pretrained(args.model)
     train, holdout, counts = examples(args.data, args.fold, tokenizer)
+    if args.fraction < 1:
+        train = random.Random(args.seed).sample(train, round(args.fraction * len(train)))
+        counts["train_used"] = len(train)
     
     # Truncation would cut the answer at the end: stop instead.
     longest = max(len(tokenizer(ex["prompt"] + ex["completion"]).input_ids) + 1 for ex in train + holdout)
