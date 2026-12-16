@@ -15,7 +15,7 @@ The report is available here: [docs/report.pdf](docs/report.pdf).
    ```
    bash setup.sh
    ```
-Without uv, the same versions can be installed with pip: `pip install -r requirements.txt`.
+   Without uv, the same versions can be installed with pip: `pip install -r requirements.txt`.
 2. **GPU.** Training needs one GPU: an A100 40 GB for Qwen3.5-9B (Part 2) and an A100 80 GB for Qwen3.6-27B (Part 1).
 3. **vLLM.** The predictions of Part 2 use vLLM, which is installed in a separate environment:
    ```
