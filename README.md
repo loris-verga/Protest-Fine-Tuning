@@ -11,10 +11,11 @@ The report is available here: [docs/report.pdf](docs/report.pdf).
 
 ## Installation
 
-1. **Environment.** `setup.sh` installs the exact versions of `uv.lock` in `.venv` with `uv sync`:
+1. **Environment.** `setup.sh` (Linux/macOS) or `setup.ps1` (Windows) installs the exact versions of `uv.lock` in `.venv` with `uv sync`:
    ```
    bash setup.sh
    ```
+Without uv, the same versions can be installed with pip: `pip install -r requirements.txt`.
 2. **GPU.** Training needs one GPU: an A100 40 GB for Qwen3.5-9B (Part 2) and an A100 80 GB for Qwen3.6-27B (Part 1).
 3. **vLLM.** The predictions of Part 2 use vLLM, which is installed in a separate environment:
    ```
@@ -30,7 +31,7 @@ The data is not in this repository, because the terms of use of the three datase
 2. **CCC.** `CCC.csv` holds 600 events from 2021 to 2024 with the text of their source articles. The coded events are public on Harvard Dataverse (DOI 10.7910/DVN/9MMYDI)
 3. **GLOCON.** `GLOCON.csv` comes from the GLOCON gold standard corpus. (https://github.com/emerging-welfare/case-2021-shared-task).
 
-The four files needs to be placed in `data/original/`. 
+The four files need to be placed in `data/original/`. 
 
 ## Part 1 (GLOCON)
 
